@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PONDOK KOPI — from our pondok to your hand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --espresso: #3B2314;
+      --coffee-dark: #54331D;
+      --coffee-mid: #7C4D2E;
+      --caramel: #C68B59;
+      --cream-bg: #FBF7F2;
+      --cream-card: #FFFFFF;
+      --cream-soft: #F2E8DC;
+      --text-main: #2B1A10;
+      --text-muted: #765F50;
+      --border: #E8DCCF;
+      --success: #2E7D32;
+      --shadow: 0 8px 24px rgba(59, 35, 20, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-main);
+      padding-bottom: 100px;
+      overflow-x: hidden;
+    }
+
+    /* ===== INTRO CURTAIN REVEAL ===== */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, var(--espresso) 0%, #24140A 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream-soft);
+      text-align: center;
+      padding: 24px;
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #intro-curtain.lift-up { transform: translateY(-100%); }
+    .intro-logo {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--caramel);
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(18px) scale(0.92);
+      animation: fadeUp 0.8s ease forwards 0.2s;
+      background-color: var(--cream-soft);
+    }
+    .intro-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      letter-spacing: 3px;
+      color: #FFF8F0;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.8s ease forwards 0.45s;
+    }
+    .intro-tagline {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--caramel);
+      margin-top: 8px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(180deg, var(--espresso) 0%, var(--coffee-dark) 100%);
+      color: var(--cream-bg);
+      padding: 28px 20px 36px;
+      text-align: center;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+    .brand-logo {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--caramel);
+      background: var(--cream-soft);
+      margin-bottom: 10px;
+    }
+    header h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; letter-spacing: 2px; }
+    header p { font-size: 0.88rem; color: var(--caramel); font-style: italic; margin-top: 4px; }
+
+    /* ===== CATEGORY NAV ===== */
+    .cat-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 16px 16px 8px;
+      scrollbar-width: none;
+      position: sticky;
+      top: 0;
+      background: rgba(251, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+    }
+    .cat-nav::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--cream-card);
+      color: var(--coffee-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-btn.active { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+
+    /* ===== MENU CONTAINER ===== */
+    .container { max-width: 900px; margin: 0 auto; padding: 12px 16px; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--espresso);
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card h3 { font-size: 1.02rem; font-weight: 700; color: var(--espresso); }
+    .price-badge {
+      background: var(--cream-soft);
+      color: var(--coffee-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 4px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .card-desc { font-size: 0.8rem; color: var(--text-muted); margin: 6px 0 12px; line-height: 1.4; }
+    .variant-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--cream-bg);
+      color: var(--text-main);
+      font-size: 0.83rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .temp-group { display: flex; gap: 8px; margin-bottom: 10px; }
+    .temp-btn {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--coffee-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .temp-btn.selected {
+      background: var(--caramel);
+      color: #fff;
+      border-color: var(--caramel);
+    }
+    .cold-only-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #2B6CB0;
+      background: #EBF8FF;
+      padding: 3px 8px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .add-btn {
+      width: 100%;
+      background: var(--coffee-dark);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--espresso); }
+
+    /* ===== FLOATING CART BAR ===== */
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 560px;
+      background: var(--espresso);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(59, 35, 20, 0.35);
+      cursor: pointer;
+      z-index: 100;
+    }
+    .cart-bar.show { display: flex; }
+    .cart-count {
+      background: var(--caramel);
+      color: var(--espresso);
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-right: 8px;
+    }
+
+    /* ===== MODAL OVERLAY (POP-UP UMUM) ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 20, 10, 0.65);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--cream-bg);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      padding: 22px;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-header h2 { font-family: 'Playfair Display', serif; color: var(--espresso); font-size: 1.3rem; }
+    .close-btn {
+      background: var(--cream-soft);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--espresso);
+    }
+
+    /* Style Option Card dalam Pop-Up Kopi Kampung */
+    .option-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--coffee-dark);
+      margin: 14px 0 8px;
+    }
+    .choice-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .choice-card.selected {
+      border-color: var(--caramel);
+      background: #FFF9F2;
+    }
+    .choice-card strong { color: var(--espresso); font-size: 0.92rem; }
+    .choice-card span { color: var(--coffee-mid); font-weight: 700; font-size: 0.88rem; }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem; margin: 14px 0; color: var(--espresso); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: var(--coffee-dark); }
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.9rem;
+    }
+    .qr-box {
+      background: #fff;
+      border: 1.5px dashed var(--caramel);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin: 14px 0;
+    }
+    .qr-box img { max-width: 210px; width: 100%; border-radius: 12px; margin: 8px 0; }
+    .submit-btn {
+      width: 100%;
+      background: var(--espresso);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .success-box { text-align: center; padding: 20px 10px; }
+    .success-box h3 { color: var(--success); margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- ANIMASI INTRO CURTAIN REVEAL -->
+  <div id="intro-curtain">
+    <img src="logo.png" alt="Logo Pondok Kopi" class="intro-logo" onerror="this.style.display='none'">
+    <div class="intro-title">PONDOK KOPI</div>
+    <div class="intro-tagline">from our pondok to your hand</div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <img src="logo.png" alt="Logo Pondok Kopi" class="brand-logo" onerror="this.style.display='none'">
+    <h1>PONDOK KOPI</h1>
+    <p>from our pondok to your hand</p>
+  </header>
+
+  <div class="cat-nav" id="catNav"></div>
+  <div class="container" id="menuContainer"></div>
+
+  <!-- BAR TROLI -->
+  <div class="cart-bar" id="cartBar" onclick="openCheckout()">
+    <div>
+      <span class="cart-count" id="cartCount">0</span>
+      <span>Lihat Pesanan</span>
+    </div>
+    <strong id="cartBarTotal">RM 0.00</strong>
+  </div>
+
+  <!-- POP-UP PILIHAN KOPI KAMPUNG 434 ORI MUOR -->
+  <div class="modal-overlay" id="customModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="customTitle">Kopi Kampung 434 Ori Muor</h2>
+        <button class="close-btn" onclick="closeCustomModal()">×</button>
+      </div>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px;">
+        Sila lengkapkan pilihan di bawah sebelum masukkan ke troli.
+      </p>
+
+      <div class="option-label">1. Pilihan Bancuhan (Wajib)</div>
+      <div id="customOptionsList"></div>
+
+      <div class="option-label">2. Pilihan Suhu — Sama Harga (Wajib)</div>
+      <div class="temp-group">
+        <button type="button" id="popHot" class="temp-btn" onclick="pickPopupTemp('Hot')">🔥 Panas (Hot)</button>
+        <button type="button" id="popCold" class="temp-btn" onclick="pickPopupTemp('Cold')">🧊 Sejuk (Cold)</button>
+      </div>
+
+      <button type="button" class="submit-btn" onclick="confirmCustomAdd()">+ Tambah ke Troli</button>
+    </div>
+  </div>
+
+  <!-- MODAL CHECKOUT -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal" id="modalContent">
+      <div class="modal-header">
+        <h2>Pesanan Anda</h2>
+        <button class="close-btn" onclick="closeCheckout()">×</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+      <div class="total-row">
+        <span>Jumlah Bayaran</span>
+        <span id="modalTotal">RM 0.00</span>
+      </div>
+
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>Nama Anda *</label>
+          <input type="text" id="custName" required placeholder="Contoh: Ali" />
+        </div>
+        <div class="form-group">
+          <label>Email (untuk notifikasi order siap) *</label>
+          <input type="email" id="custEmail" required placeholder="contoh@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label>Number Meja / Takeaway *</label>
+          <input type="text" id="custTable" required placeholder="Contoh: Meja 3 / Takeaway" />
+        </div>
+
+        <div class="qr-box">
+          <strong style="color: var(--espresso); font-size: 0.9rem;">Imbas DuitNow / TNG Business QR</strong>
+          <div>
+            <img src="duitnow-qr.png" alt="DuitNow TNG Business QR" onerror="this.alt='Sila upload duitnow-qr.png ke GitHub'" />
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text-muted);">Selepas bayar, sila muat naik resit di bawah untuk pengesahan.</p>
+        </div>
+
+        <div class="form-group">
+          <label>Muat Naik Resit Bayaran *</label>
+          <input type="file" id="receiptFile" accept="image/*" required />
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Hantar Pesanan</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // URL Web App Google Apps Script kau (dah siap disambung)
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzA4hriDefpgMMhrdyeVYUsKsJBZHgyt0ADmQ6RdYLM4HVq9WV3j6472vYGsWwzv0FU/exec";
+
+    const menuData = [
+      // 1. Coffee Series (Kopi Kampung 434 Ori Muor 1 kad sahaja dengan pop-up)
+      {
+        Kategori: "Coffee Series",
+        Nama: "Kopi Kampung 434 Ori Muor",
+        HargaLabel: "Dari RM 3.00",
+        Harga: 3.00,
+        Deskripsi: "Kopi Kampung 434 asli Muor. Pilih Kopi O (tanpa susu) atau Kopi Susu.",
+        hasPopup: true,
+        popupChoices: [
+          { label: "Kopi O (Tanpa Susu)", harga: 3.00 },
+          { label: "Kopi Susu (Berkrim)", harga: 4.00 }
+        ],
+        hasTemp: true,
+        Pilihan: []
+      },
+      { Kategori: "Coffee Series", Nama: "Americano", Harga: 6.00, Deskripsi: "Espresso segar dengan air. Panas & sejuk sama harga.", hasTemp: true, Pilihan: [] },
+      { Kategori: "Coffee Series", Nama: "Latte", Harga: 8.00, Deskripsi: "Espresso klasik dengan susu segar berkrim.", hasTemp: true, Pilihan: [] },
+      { Kategori: "Coffee Series", Nama: "Flavoured Latte", Harga: 9.00, Deskripsi: "Pilih perisa kegemaran anda.", hasTemp: true, Pilihan: ["Caramel Latte", "Vanilla Latte", "Hazelnut Latte", "Salted Caramel Latte"] },
+
+      // 2. Chocolate Series
+      { Kategori: "Chocolate Series", Nama: "Chocolate", Harga: 7.00, Deskripsi: "Coklat pekat & lemak manis.", hasTemp: true, Pilihan: [] },
+      { Kategori: "Chocolate Series", Nama: "Flavoured Chocolate", Harga: 8.00, Deskripsi: "Coklat istimewa dengan perisa pilihan.", hasTemp: true, Pilihan: ["Strawberry Chocolate", "Caramel Chocolate", "Hazelnut Chocolate", "Salted Caramel Chocolate"] },
+
+      // 3. Matcha Series
+      { Kategori: "Matcha Series", Nama: "Matcha", Harga: 8.00, Deskripsi: "Matcha segar dengan susu berkrim.", hasTemp: true, Pilihan: [] },
+      { Kategori: "Matcha Series", Nama: "Flavoured Matcha", Harga: 9.00, Deskripsi: "Gabungan matcha dengan sirap pilihan.", hasTemp: true, Pilihan: ["Strawberry Matcha", "Vanilla Matcha", "Caramel Matcha"] },
+
+      // 4. Fresh Milk Series (Cold sahaja)
+      { Kategori: "Fresh Milk Series", Nama: "Flavoured Fresh Milk", Harga: 6.00, Deskripsi: "Susu segar sejuk dengan perisa pilihan.", hasTemp: false, Pilihan: ["Strawberry Milk", "Caramel Milk", "Vanilla Milk"] },
+
+      // 5. Teh Series
+      { Kategori: "Teh Series", Nama: "Teh Series 1", Harga: 3.00, Deskripsi: "Cup kecil sahaja.", hasTemp: true, Pilihan: [] },
+      { Kategori: "Teh Series", Nama: "Teh Series 2", Harga: 3.00, Deskripsi: "Cup kecil sahaja.", hasTemp: true, Pilihan: [] },
+      { Kategori: "Teh Series", Nama: "Teh Series 3", Harga: 3.00, Deskripsi: "Cup kecil sahaja.", hasTemp: true, Pilihan: [] },
+
+      // 6. Refreshing Kampung (Cold sahaja)
+      { Kategori: "Refreshing Kampung", Nama: "Oren", Harga: 6.00, Deskripsi: "Minuman oren sejuk menyegarkan.", hasTemp: false, Pilihan: [] },
+      { Kategori: "Refreshing Kampung", Nama: "Ice Cream Soda", Harga: 6.00, Deskripsi: "Air soda manis klasik.", hasTemp: false, Pilihan: [] },
+      { Kategori: "Refreshing Kampung", Nama: "Sarsi", Harga: 6.00, Deskripsi: "Air sarsi kampung menyegarkan.", hasTemp: false, Pilihan: [] }
+    ];
+
+    let cart = [];
+    let selectedTemp = {};
+    let activeCategory = "Semua";
+
+    // State untuk pop-up Kopi Kampung
+    let popupItemIdx = null;
+    let popupChoiceIdx = null;
+    let popupTemp = "";
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("intro-curtain").classList.add("lift-up");
+      }, 2100);
+      renderCategories();
+      renderMenu();
+    });
+
+    function renderCategories() {
+      const cats = ["Semua", ...new Set(menuData.map(i => i.Kategori))];
+      document.getElementById("catNav").innerHTML = cats.map(c =>
+        `<button class="cat-btn ${c === activeCategory ? 'active' : ''}" onclick="filterCategory('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function filterCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderMenu();
+    }
+
+    function pickTemp(idx, temp) {
+      selectedTemp[idx] = temp;
+      const hotBtn = document.getElementById(`hot-${idx}`);
+      const coldBtn = document.getElementById(`cold-${idx}`);
+      if (hotBtn && coldBtn) {
+        hotBtn.classList.toggle("selected", temp === "Hot");
+        coldBtn.classList.toggle("selected", temp === "Cold");
+      }
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      const catsToShow = activeCategory === "Semua"
+        ? [...new Set(menuData.map(i => i.Kategori))]
+        : [activeCategory];
+
+      container.innerHTML = catsToShow.map(cat => {
+        const items = menuData.filter(i => i.Kategori === cat);
+        const cardsHtml = items.map(item => {
+          const idx = menuData.indexOf(item);
+          const priceDisplay = item.HargaLabel ? item.HargaLabel : `RM ${Number(item.Harga).toFixed(2)}`;
+
+          if (item.hasPopup) {
+            return `
+              <div class="card">
+                <div>
+                  <div class="card-top">
+                    <h3>${item.Nama}</h3>
+                    <span class="price-badge">${priceDisplay}</span>
+                  </div>
+                  <p class="card-desc">${item.Deskripsi}</p>
+                </div>
+                <button class="add-btn" onclick="openCustomModal(${idx})">Pilih Bancuhan & Suhu</button>
+              </div>
+            `;
+          }
+
+          const curTemp = selectedTemp[idx] || "";
+          const selectHtml = item.Pilihan && item.Pilihan.length > 0
+            ? `<select class="variant-select" id="var-${idx}">
+                 ${item.Pilihan.map(p => `<option value="${p}">${p}</option>`).join("")}
+               </select>`
+            : "";
+
+          const tempHtml = item.hasTemp
+            ? `<div class="temp-group">
+                 <button type="button" id="hot-${idx}" class="temp-btn ${curTemp === 'Hot' ? 'selected' : ''}" onclick="pickTemp(${idx}, 'Hot')">🔥 Hot</button>
+                 <button type="button" id="cold-${idx}" class="temp-btn ${curTemp === 'Cold' ? 'selected' : ''}" onclick="pickTemp(${idx}, 'Cold')">🧊 Cold</button>
+               </div>`
+            : `<span class="cold-only-badge">🧊 Cold Sahaja</span>`;
+
+          return `
+            <div class="card">
+              <div>
+                <div class="card-top">
+                  <h3>${item.Nama}</h3>
+                  <span class="price-badge">${priceDisplay}</span>
+                </div>
+                <p class="card-desc">${item.Deskripsi}</p>
+              </div>
+              <div>
+                ${selectHtml}
+                ${tempHtml}
+                <button class="add-btn" onclick="addToCart(${idx})">+ Tambah</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `<h2 class="section-title">${cat}</h2><div class="menu-grid">${cardsHtml}</div>`;
+      }).join("");
+    }
+
+    // ===== FUNGSI POP-UP KOPI KAMPUNG =====
+    function openCustomModal(idx) {
+      popupItemIdx = idx;
+      popupChoiceIdx = null;
+      popupTemp = "";
+      const item = menuData[idx];
+      document.getElementById("customTitle").innerText = item.Nama;
+      document.getElementById("popHot").classList.remove("selected");
+      document.getElementById("popCold").classList.remove("selected");
+      renderPopupChoices();
+      document.getElementById("customModal").classList.add("open");
+    }
+
+    function closeCustomModal() {
+      document.getElementById("customModal").classList.remove("open");
+    }
+
+    function renderPopupChoices() {
+      const item = menuData[popupItemIdx];
+      document.getElementById("customOptionsList").innerHTML = item.popupChoices.map((c, cIdx) => `
+        <div class="choice-card ${popupChoiceIdx === cIdx ? 'selected' : ''}" onclick="pickPopupChoice(${cIdx})">
+          <strong>${c.label}</strong>
+          <span>RM ${c.harga.toFixed(2)}</span>
+        </div>
+      `).join("");
+    }
+
+    function pickPopupChoice(cIdx) {
+      popupChoiceIdx = cIdx;
+      renderPopupChoices();
+    }
+
+    function pickPopupTemp(temp) {
+      popupTemp = temp;
+      document.getElementById("popHot").classList.toggle("selected", temp === "Hot");
+      document.getElementById("popCold").classList.toggle("selected", temp === "Cold");
+    }
+
+    function confirmCustomAdd() {
+      if (popupChoiceIdx === null) {
+        alert("Sila pilih Kopi O (Tanpa Susu) atau Kopi Susu (Berkrim) terlebih dahulu.");
+        return;
+      }
+      if (!popupTemp) {
+        alert("Sila pilih Panas (Hot) atau Sejuk (Cold) terlebih dahulu.");
+        return;
+      }
+      const item = menuData[popupItemIdx];
+      const choice = item.popupChoices[popupChoiceIdx];
+      const detail = `${choice.label} • ${popupTemp}`;
+      const key = `${item.Nama}|${detail}`;
+
+      const existing = cart.find(c => c.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, nama: item.Nama, detail, harga: choice.harga, qty: 1 });
+
+      updateCartBar();
+      closeCustomModal();
+    }
+
+    // ===== FUNGSI TAMBAH BIASA =====
+    function addToCart(idx) {
+      const item = menuData[idx];
+      let temp = "Cold";
+      if (item.hasTemp) {
+        if (!selectedTemp[idx]) {
+          alert(`Sila pilih Hot atau Cold untuk "${item.Nama}" terlebih dahulu.`);
+          return;
+        }
+        temp = selectedTemp[idx];
+      }
+      const varEl = document.getElementById(`var-${idx}`);
+      const variant = varEl ? varEl.value : "";
+      const detail = [variant, item.hasTemp ? temp : "Cold"].filter(Boolean).join(" • ");
+      const key = `${item.Nama}|${detail}`;
+
+      const existing = cart.find(c => c.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, nama: item.Nama, detail, harga: Number(item.Harga), qty: 1 });
+
+      updateCartBar();
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartBar();
+      renderCheckoutItems();
+      if (cart.length === 0) closeCheckout();
+    }
+
+    function updateCartBar() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + (i.harga * i.qty), 0);
+      document.getElementById("cartCount").innerText = count;
+      document.getElementById("cartBarTotal").innerText = `RM ${total.toFixed(2)}`;
+      document.getElementById("cartBar").classList.toggle("show", count > 0);
+    }
+
+    function openCheckout() {
+      renderCheckoutItems();
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    function renderCheckoutItems() {
+      const list = document.getElementById("cartItemsList");
+      const total = cart.reduce((sum, i) => sum + (i.harga * i.qty), 0);
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.nama}</strong>
+            <div style="font-size:0.78rem;color:var(--text-muted)">${item.detail}</div>
+            <div style="font-size:0.8rem;color:var(--coffee-mid)">RM ${(item.harga * item.qty).toFixed(2)}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" type="button" onclick="changeQty(${idx}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" type="button" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("modalTotal").innerText = `RM ${total.toFixed(2)}`;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.innerText = "Sedang menghantar pesanan...";
+
+      try {
+        const file = document.getElementById("receiptFile").files[0];
+        const receiptBase64 = file ? await fileToBase64(file) : "";
+        const total = cart.reduce((sum, i) => sum + (i.harga * i.qty), 0);
+        const itemsText = cart.map(i => `${i.qty}x ${i.nama} (${i.detail}) - RM${(i.harga * i.qty).toFixed(2)}`).join("\n");
+
+        const payload = {
+          name: document.getElementById("custName").value.trim(),
+          email: document.getElementById("custEmail").value.trim(),
+          table: document.getElementById("custTable").value.trim(),
+          itemsText,
+          total: total.toFixed(2),
+          receiptBase64,
+          receiptName: file ? file.name : "",
+          receiptType: file ? file.type : "image/jpeg"
+        };
+
+        const res = await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+        const data = await res.json();
+
+        document.getElementById("modalContent").innerHTML = `
+          <div class="success-box">
+            <h3>✅ Pesanan Berjaya Dihantar!</h3>
+            <p>ID Pesanan: <strong>${data.orderId || 'Baru'}</strong></p>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin:12px 0;">
+              Kami sedang menyediakan pesanan anda. Notifikasi email akan dihantar sebaik sahaja pesanan anda siap!
+            </p>
+            <button class="submit-btn" onclick="location.reload()">Buat Pesanan Lain</button>
+          </div>
+        `;
+        cart = [];
+        updateCartBar();
+      } catch (err) {
+        alert("Gagal menghantar pesanan. Sila cuba lagi.");
+        btn.disabled = false;
+        btn.innerText = "Hantar Pesanan";
+      }
+    }
+  </script>
+</body>
+</html>
