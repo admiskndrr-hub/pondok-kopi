@@ -32,6 +32,8 @@
       overflow-x: hidden;
     }
 
+    .hidden { display: none !important; }
+
     /* ===== INTRO CURTAIN REVEAL ===== */
     #intro-curtain {
       position: fixed;
@@ -45,7 +47,7 @@
       color: var(--cream-soft);
       text-align: center;
       padding: 24px;
-      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
     }
     #intro-curtain.lift-up { transform: translateY(-100%); }
     .intro-logo {
@@ -93,7 +95,7 @@
       font-size: 0.84rem;
       font-weight: 600;
       box-shadow: 0 10px 24px rgba(0,0,0,0.22);
-      z-index: 500;
+      z-index: 600;
       opacity: 0;
       transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
@@ -105,41 +107,367 @@
     header {
       background: linear-gradient(180deg, var(--espresso) 0%, var(--coffee-dark) 100%);
       color: var(--cream-bg);
-      padding: 28px 20px 30px;
+      padding: 24px 20px 28px;
       text-align: center;
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
       box-shadow: var(--shadow);
+      position: relative;
+    }
+    .back-home-btn {
+      position: absolute;
+      left: 16px;
+      top: 20px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(198,139,89,0.5);
+      color: #FFF3E4;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
     }
     .brand-logo {
-      width: 78px;
-      height: 78px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--caramel);
       background: var(--cream-soft);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    header h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; letter-spacing: 2px; }
-    header p { font-size: 0.88rem; color: var(--caramel); font-style: italic; margin-top: 4px; }
-    .info-pill {
+    header h1 { font-family: 'Playfair Display', serif; font-size: 1.75rem; letter-spacing: 2px; }
+    header p { font-size: 0.85rem; color: var(--caramel); font-style: italic; margin-top: 3px; }
+
+    /* ===== HOME SCREEN ===== */
+    .home-wrap {
+      max-width: 560px;
+      margin: 28px auto;
+      padding: 0 18px;
+      text-align: center;
+    }
+    .home-welcome {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+    .home-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .home-card {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .home-card:hover { transform: translateY(-3px); border-color: var(--caramel); }
+    .home-card.featured {
+      background: linear-gradient(135deg, #3B2314 0%, #6B3E22 100%);
+      color: #FFF8F0;
+      border-color: var(--caramel);
+    }
+    .home-icon {
+      font-size: 2.3rem;
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: var(--cream-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .home-card.featured .home-icon { background: rgba(255,255,255,0.14); }
+    .home-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 4px; }
+    .home-card p { font-size: 0.8rem; opacity: 0.85; line-height: 1.4; }
+    .home-badge {
       display: inline-block;
-      margin-top: 12px;
-      padding: 5px 14px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(198, 139, 89, 0.45);
+      margin-top: 8px;
+      background: var(--caramel);
+      color: var(--espresso);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      color: #FFF3E4;
-      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
-    /* ===== SEARCH BAR ===== */
-    .search-wrap {
-      max-width: 900px;
-      margin: 14px auto 0;
+    /* ===== CUSTOMIZE DRINK BUILDER (GAME) ===== */
+    .builder-wrap {
+      max-width: 560px;
+      margin: 18px auto 0;
       padding: 0 16px;
     }
+    .stage-box {
+      background: linear-gradient(180deg, #F3E9DD 0%, #E7D5C2 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px 16px 20px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .live-price-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--espresso);
+      color: #FFF8F0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .cup-stage {
+      height: 220px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Aliran Tuang Sirap & Air */
+    .pour-stream {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 0;
+      border-radius: 0 0 8px 8px;
+      z-index: 5;
+      opacity: 0;
+      transition: height 0.25s ease, opacity 0.2s ease;
+    }
+    .pour-stream.pouring {
+      height: 175px;
+      opacity: 1;
+    }
+
+    /* Kiub Ais Jatuh (Cold) */
+    .ice-cube {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 6px;
+      top: -40px;
+      z-index: 4;
+      opacity: 0;
+    }
+    @keyframes iceDrop {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      70% { transform: translateY(115px) rotate(25deg); opacity: 1; }
+      85% { transform: translateY(105px) rotate(18deg); opacity: 1; }
+      100% { transform: translateY(115px) rotate(22deg); opacity: 0.9; }
+    }
+    .ice-cube.drop { animation: iceDrop 0.85s cubic-bezier(0.34, 1.3, 0.64, 1) forwards; }
+
+    /* Wap Panas (Hot) */
+    .steam-wrap {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 14px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .steam-wrap.active { opacity: 1; }
+    .steam {
+      width: 6px;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      filter: blur(2px);
+      animation: steamRise 1.6s ease-in-out infinite;
+    }
+    .steam:nth-child(2) { animation-delay: 0.35s; height: 46px; }
+    .steam:nth-child(3) { animation-delay: 0.7s; }
+    @keyframes steamRise {
+      0% { transform: translateY(18px) scaleX(0.9); opacity: 0; }
+      50% { opacity: 0.85; }
+      100% { transform: translateY(-28px) scaleX(1.3); opacity: 0; }
+    }
+
+    /* Bentuk Cawan COLD */
+    .cup-cold {
+      position: relative;
+      width: 122px;
+      height: 162px;
+      border: 3px solid rgba(255,255,255,0.92);
+      border-top: none;
+      border-radius: 0 0 22px 22px;
+      background: rgba(255,255,255,0.38);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      z-index: 2;
+      box-shadow: inset 0 -10px 18px rgba(59,35,20,0.08);
+    }
+    .straw {
+      position: absolute;
+      width: 8px;
+      height: 195px;
+      background: var(--espresso);
+      top: 12px;
+      left: 55%;
+      transform: rotate(10deg);
+      border-radius: 4px;
+      z-index: 1;
+    }
+    /* Bentuk Cawan HOT */
+    .cup-hot {
+      position: relative;
+      width: 118px;
+      height: 145px;
+      background: #FFF9F2;
+      border: 3px solid #D9C4AE;
+      border-radius: 6px 6px 18px 18px;
+      overflow: hidden;
+      z-index: 2;
+      box-shadow: 0 10px 20px rgba(59,35,20,0.12);
+    }
+    .hot-lid {
+      position: absolute;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 128px;
+      height: 18px;
+      background: var(--espresso);
+      border-radius: 8px 8px 4px 4px;
+      z-index: 3;
+    }
+    .hot-sleeve {
+      position: absolute;
+      bottom: 34px;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: #C68B59;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF8F0;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      z-index: 4;
+    }
+
+    /* Lapisan Cecair dalam Cawan */
+    .liquid-syrup {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 0%;
+      transition: height 0.7s ease, background-color 0.4s ease;
+      z-index: 1;
+    }
+    .liquid-base {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 0%;
+      transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+      z-index: 2;
+      opacity: 0.92;
+    }
+    .cup-caption {
+      font-size: 0.82rem;
+      color: var(--coffee-dark);
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    /* Panel Langkah Customize */
+    .step-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(59,35,20,0.04);
+    }
+    .step-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-btn {
+      flex: 1 1 calc(50% - 8px);
+      min-width: 110px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--cream-bg);
+      color: var(--espresso);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .chip-btn small { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+    .chip-btn.selected {
+      background: var(--espresso);
+      color: #fff;
+      border-color: var(--espresso);
+    }
+    .chip-btn.selected small { color: var(--caramel); }
+
+    .addon-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: var(--cream-bg);
+      cursor: pointer;
+    }
+    .addon-row.selected {
+      border-color: var(--caramel);
+      background: #FFF6EB;
+    }
+    .addon-row strong { font-size: 0.85rem; color: var(--espresso); }
+    .addon-row span { font-size: 0.82rem; font-weight: 700; color: var(--coffee-mid); }
+
+    /* ===== MENU SECTION ===== */
+    .search-wrap { max-width: 900px; margin: 14px auto 0; padding: 0 16px; }
     .search-input {
       width: 100%;
       padding: 11px 16px;
@@ -147,13 +475,8 @@
       border: 1px solid var(--border);
       background: #fff;
       font-size: 0.88rem;
-      color: var(--text-main);
       outline: none;
-      box-shadow: 0 4px 12px rgba(59, 35, 20, 0.04);
     }
-    .search-input:focus { border-color: var(--caramel); }
-
-    /* ===== KATEGORI BESAR ===== */
     .main-cat-bar {
       display: flex;
       gap: 10px;
@@ -172,22 +495,13 @@
       border: 1.5px solid var(--border);
       background: var(--cream-card);
       color: var(--espresso);
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 14px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 3px 10px rgba(59, 35, 20, 0.04);
     }
-    .main-cat-btn.active {
-      background: var(--espresso);
-      color: #fff;
-      border-color: var(--espresso);
-      transform: translateY(-1px);
-    }
-
-    /* ===== SUB-CATEGORY NAV ===== */
+    .main-cat-btn.active { background: var(--espresso); color: #fff; border-color: var(--espresso); }
     .cat-nav {
       display: flex;
       gap: 8px;
@@ -213,11 +527,9 @@
       font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .cat-btn.active { background: var(--caramel); color: #fff; border-color: var(--caramel); }
 
-    /* ===== MENU CONTAINER ===== */
     .container { max-width: 900px; margin: 0 auto; padding: 6px 16px 24px; }
     .section-title {
       font-family: 'Playfair Display', serif;
@@ -239,11 +551,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(59, 35, 20, 0.11); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card h3 { font-size: 1rem; font-weight: 700; color: var(--espresso); line-height: 1.3; }
+    .card h3 { font-size: 1rem; font-weight: 700; color: var(--espresso); }
     .price-badge {
       background: var(--cream-soft);
       color: var(--coffee-dark);
@@ -260,10 +570,8 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--cream-bg);
-      color: var(--text-main);
       font-size: 0.83rem;
       margin-bottom: 10px;
-      outline: none;
     }
     .temp-group { display: flex; gap: 8px; margin-bottom: 10px; }
     .temp-btn {
@@ -277,11 +585,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .temp-btn.selected {
-      background: var(--caramel);
-      color: #fff;
-      border-color: var(--caramel);
-    }
+    .temp-btn.selected { background: var(--caramel); color: #fff; border-color: var(--caramel); }
     .cold-only-badge {
       display: inline-block;
       font-size: 0.75rem;
@@ -297,32 +601,14 @@
       background: var(--coffee-dark);
       color: #fff;
       border: none;
-      padding: 10px;
+      padding: 11px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
     .add-btn:hover { background: var(--espresso); }
-    .empty-msg {
-      text-align: center;
-      color: var(--text-muted);
-      padding: 40px 16px;
-      font-size: 0.92rem;
-    }
-
-    /* ===== FOOTER ===== */
-    footer {
-      text-align: center;
-      padding: 20px 16px 10px;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      border-top: 1px solid var(--border);
-      max-width: 900px;
-      margin: 20px auto 0;
-    }
-    footer strong { color: var(--espresso); }
+    .empty-msg { text-align: center; color: var(--text-muted); padding: 40px 16px; font-size: 0.92rem; }
 
     /* ===== FLOATING CART BAR ===== */
     .cart-bar {
@@ -354,7 +640,7 @@
       margin-right: 8px;
     }
 
-    /* ===== MODAL OVERLAY ===== */
+    /* ===== MODAL CHECKOUT ===== */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -432,7 +718,7 @@
       background: var(--espresso);
       color: #fff;
       border: none;
-      padding: 13px;
+      padding: 14px;
       border-radius: 12px;
       font-weight: 700;
       font-size: 0.95rem;
@@ -453,35 +739,113 @@
     <div class="intro-tagline">from our pondok to your hand</div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
   <div id="toast"></div>
 
   <!-- HEADER -->
   <header>
+    <button class="back-home-btn hidden" id="backHomeBtn" onclick="showView('home')">← Home</button>
     <img src="logo.png" alt="Logo Pondok Kopi" class="brand-logo" onerror="this.style.display='none'">
     <h1>PONDOK KOPI</h1>
     <p>from our pondok to your hand</p>
-    <div class="info-pill">Order terus dari meja • Bayar guna DuitNow / TNG</div>
   </header>
 
-  <!-- KOTAK CARIAN -->
-  <div class="search-wrap">
-    <input type="text" class="search-input" id="searchInput" placeholder="Cari kopi, matcha, makanan, snack atau console..." oninput="renderMenu()" />
-  </div>
+  <!-- ===== 1. HOME SCREEN ===== -->
+  <section id="homeView" class="home-wrap">
+    <h2 class="home-welcome">Selamat Datang!</h2>
+    <p class="home-sub">Nak terus pilih dari menu sedia ada, atau nak main & bancuh minuman ikut citarasa sendiri?</p>
 
-  <!-- KATEGORI BESAR -->
-  <div class="main-cat-bar" id="mainCatBar"></div>
-  <!-- SUB KATEGORI -->
-  <div class="cat-nav" id="catNav"></div>
-  <!-- SENARAI MENU -->
-  <div class="container" id="menuContainer">
-    <div class="empty-msg">Memuatkan menu terkini...</div>
-  </div>
+    <div class="home-grid">
+      <div class="home-card featured" onclick="showView('builder')">
+        <div class="home-icon">🧪</div>
+        <div>
+          <h3>Customize Order</h3>
+          <p>Pilih suhu, tuang flavour, pilih base Latte / Chocolate / Matcha & tambah add-on sendiri.</p>
+          <span class="home-badge">Interactive Brew Lab</span>
+        </div>
+      </div>
 
-  <footer>
-    <strong>PONDOK KOPI</strong> — from our pondok to your hand<br />
-    Terima kasih kerana menyokong kami!
-  </footer>
+      <div class="home-card" onclick="showView('menu')">
+        <div class="home-icon">☕</div>
+        <div>
+          <h3>View Menu & Order</h3>
+          <p>Lihat semua minuman, makanan, snack & console yang tersedia hari ini.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. CUSTOMIZE ORDER (GAME BUILDER) ===== -->
+  <section id="builderView" class="builder-wrap hidden">
+    <div class="stage-box">
+      <div class="live-price-tag" id="builderPrice">RM 0.00</div>
+      <div class="cup-stage" id="cupStage">
+        <div class="pour-stream" id="pourStream"></div>
+        <div class="steam-wrap" id="steamWrap">
+          <div class="steam"></div><div class="steam"></div><div class="steam"></div>
+        </div>
+        <!-- Ais jatuh -->
+        <div class="ice-cube" id="ice1" style="left: 39%;"></div>
+        <div class="ice-cube" id="ice2" style="left: 50%; animation-delay: 0.12s;"></div>
+        <div class="ice-cube" id="ice3" style="left: 44%; animation-delay: 0.24s;"></div>
+
+        <!-- Straw (Cold) -->
+        <div class="straw" id="coldStraw"></div>
+        <!-- Penutup (Hot) -->
+        <div class="hot-lid hidden" id="hotLid"></div>
+
+        <!-- Cawan -->
+        <div class="cup-cold" id="cupBody">
+          <div class="liquid-syrup" id="liquidSyrup"></div>
+          <div class="liquid-base" id="liquidBase"></div>
+          <div class="hot-sleeve hidden" id="hotSleeve">PONDOK KOPI</div>
+        </div>
+      </div>
+      <div class="cup-caption" id="cupCaption">Langkah 1: Pilih Cold atau Hot untuk mulakan!</div>
+    </div>
+
+    <!-- Step 1: Suhu -->
+    <div class="step-card">
+      <div class="step-title"><span>1. Pilih Suhu</span></div>
+      <div class="chip-grid">
+        <button type="button" class="chip-btn selected" id="btnCold" onclick="setBuilderTemp('Cold')">🧊 Cold<small>Cawan Sejuk</small></button>
+        <button type="button" class="chip-btn" id="btnHot" onclick="setBuilderTemp('Hot')">🔥 Hot<small>Cawan Panas</small></button>
+      </div>
+    </div>
+
+    <!-- Step 2: Flavour -->
+    <div class="step-card">
+      <div class="step-title"><span>2. Pilih Flavour (Pump)</span></div>
+      <div class="chip-grid" id="flavourGrid"></div>
+    </div>
+
+    <!-- Step 3: Base Air -->
+    <div class="step-card">
+      <div class="step-title"><span>3. Pilih Air Asas</span></div>
+      <div class="chip-grid" id="baseGrid"></div>
+    </div>
+
+    <!-- Step 4: Add-On -->
+    <div class="step-card">
+      <div class="step-title"><span>4. Add-On (Pilihan)</span></div>
+      <div id="addonList"></div>
+    </div>
+
+    <button type="button" class="submit-btn" id="builderAddBtn" onclick="submitCustomDrink()">
+      ✨ Masukkan ke Troli
+    </button>
+  </section>
+
+  <!-- ===== 3. MENU VIEW ===== -->
+  <section id="menuView" class="hidden">
+    <div class="search-wrap">
+      <input type="text" class="search-input" id="searchInput" placeholder="Cari kopi, matcha, makanan, snack atau console..." oninput="renderMenu()" />
+    </div>
+    <div class="main-cat-bar" id="mainCatBar"></div>
+    <div class="cat-nav" id="catNav"></div>
+    <div class="container" id="menuContainer">
+      <div class="empty-msg">Memuatkan menu terkini...</div>
+    </div>
+  </section>
 
   <!-- BAR TROLI -->
   <div class="cart-bar" id="cartBar" onclick="openCheckout()">
@@ -521,7 +885,7 @@
         </div>
         <div class="form-group">
           <label>Nota Khas (Jika ada)</label>
-          <textarea id="custNote" placeholder="Contoh: Kurang manis, ais sikit, extra sambal..."></textarea>
+          <textarea id="custNote" placeholder="Contoh: Kurang manis, ais sikit..."></textarea>
         </div>
 
         <div class="qr-box">
@@ -551,19 +915,45 @@
     let activeMainCat = "Semua";
     let activeSubCat = "Semua";
     let toastTimer;
-
     const MAIN_ORDER = ["Air", "Makanan", "Snack", "Console"];
 
-    function getCatIcon(cat) {
-      const c = cat.toLowerCase();
-      if (c === "semua") return "📋";
-      if (c.includes("air") || c.includes("kopi") || c.includes("drink")) return "☕";
-      if (c.includes("makanan") || c.includes("food")) return "🍽️";
-      if (c.includes("snack") || c.includes("snek")) return "🍟";
-      if (c.includes("console") || c.includes("game") || c.includes("ps")) return "🎮";
-      if (c.includes("dessert") || c.includes("kek")) return "🍰";
-      return "✨";
-    }
+    // ===== DATA CUSTOM DRINK BUILDER =====
+    const FLAVOURS = [
+      { id: "none", name: "Tiada Flavour", price: 0, color: "transparent" },
+      { id: "vanilla", name: "Vanilla", price: 1, color: "#E8C382" },
+      { id: "caramel", name: "Caramel", price: 1, color: "#C68B59" },
+      { id: "hazelnut", name: "Hazelnut", price: 1, color: "#8D5524" },
+      { id: "salted", name: "Salted Caramel", price: 1, color: "#B56D3B" },
+      { id: "strawberry", name: "Strawberry", price: 1, color: "#D96B78" }
+    ];
+
+    const BASES = [
+      { id: "latte", name: "Latte", price: 8, color: "#B9926E" },
+      { id: "chocolate", name: "Chocolate", price: 7, color: "#5C3A21" },
+      { id: "matcha", name: "Matcha", price: 8, color: "#6F9B5A" }
+    ];
+
+    const ADDONS = [
+      { id: "shot", name: "Extra Espresso Shot", price: 2 },
+      { id: "pump", name: "Extra Flavour Pump", price: 1 },
+      { id: "mix", name: "Tambah Flavour Lain (Mix)", price: 1.5 },
+      { id: "milk", name: "Extra Creamy / Susu", price: 1.5 }
+    ];
+
+    let customState = {
+      temp: "Cold",
+      flavour: FLAVOURS[0],
+      base: null,
+      addons: []
+    };
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("intro-curtain").classList.add("lift-up");
+      }, 1900);
+      renderBuilderOptions();
+      loadMenuFromSheet();
+    });
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -573,12 +963,181 @@
       toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
     }
 
-    window.addEventListener("load", () => {
+    function showView(view) {
+      document.getElementById("homeView").classList.toggle("hidden", view !== "home");
+      document.getElementById("builderView").classList.toggle("hidden", view !== "builder");
+      document.getElementById("menuView").classList.toggle("hidden", view !== "menu");
+      document.getElementById("backHomeBtn").classList.toggle("hidden", view === "home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ===== FUNGSI BUILDER (GAME) =====
+    function renderBuilderOptions() {
+      document.getElementById("flavourGrid").innerHTML = FLAVOURS.map(f => `
+        <button type="button" class="chip-btn ${customState.flavour.id === f.id ? 'selected' : ''}" onclick="selectFlavour('${f.id}')">
+          ${f.name}<small>${f.price > 0 ? '+RM ' + f.price.toFixed(2) : 'Percuma'}</small>
+        </button>
+      `).join("");
+
+      document.getElementById("baseGrid").innerHTML = BASES.map(b => `
+        <button type="button" class="chip-btn ${customState.base && customState.base.id === b.id ? 'selected' : ''}" onclick="selectBase('${b.id}')">
+          ${b.name}<small>RM ${b.price.toFixed(2)}</small>
+        </button>
+      `).join("");
+
+      document.getElementById("addonList").innerHTML = ADDONS.map(a => {
+        const active = customState.addons.includes(a.id);
+        return `
+          <div class="addon-row ${active ? 'selected' : ''}" onclick="toggleAddon('${a.id}')">
+            <strong>${active ? '✅ ' : '➕ '}${a.name}</strong>
+            <span>+RM ${a.price.toFixed(2)}</span>
+          </div>
+        `;
+      }).join("");
+
+      updateBuilderPrice();
+    }
+
+    function triggerPour(color, duration = 700) {
+      const stream = document.getElementById("pourStream");
+      stream.style.backgroundColor = color;
+      stream.classList.add("pouring");
+      setTimeout(() => stream.classList.remove("pouring"), duration);
+    }
+
+    function setBuilderTemp(temp) {
+      customState.temp = temp;
+      document.getElementById("btnCold").classList.toggle("selected", temp === "Cold");
+      document.getElementById("btnHot").classList.toggle("selected", temp === "Hot");
+
+      const cupBody = document.getElementById("cupBody");
+      const straw = document.getElementById("coldStraw");
+      const lid = document.getElementById("hotLid");
+      const sleeve = document.getElementById("hotSleeve");
+      const steam = document.getElementById("steamWrap");
+
+      if (temp === "Cold") {
+        cupBody.className = "cup-cold";
+        straw.classList.remove("hidden");
+        lid.classList.add("hidden");
+        sleeve.classList.add("hidden");
+        steam.classList.remove("active");
+        document.getElementById("cupCaption").innerText = "Cawan Sejuk dipilih! Sekarang pilih Flavour.";
+      } else {
+        cupBody.className = "cup-hot";
+        straw.classList.add("hidden");
+        lid.classList.remove("hidden");
+        sleeve.classList.remove("hidden");
+        document.getElementById("cupCaption").innerText = "Cawan Panas dipilih! Sekarang pilih Flavour.";
+      }
+    }
+
+    function selectFlavour(id) {
+      const f = FLAVOURS.find(x => x.id === id);
+      customState.flavour = f;
+      const syrupEl = document.getElementById("liquidSyrup");
+
+      if (f.id === "none") {
+        syrupEl.style.height = "0%";
+        document.getElementById("cupCaption").innerText = "Tanpa flavour. Pilih Air Asas seterusnya!";
+      } else {
+        triggerPour(f.color, 650);
+        syrupEl.style.backgroundColor = f.color;
+        setTimeout(() => { syrupEl.style.height = "22%"; }, 150);
+        document.getElementById("cupCaption").innerText = `Sirap ${f.name} dituang! Sekarang pilih Air Asas.`;
+      }
+      renderBuilderOptions();
+    }
+
+    function selectBase(id) {
+      const b = BASES.find(x => x.id === id);
+      customState.base = b;
+      const baseEl = document.getElementById("liquidBase");
+      triggerPour(b.color, 850);
+      baseEl.style.backgroundColor = b.color;
+      setTimeout(() => { baseEl.style.height = "78%"; }, 180);
+      document.getElementById("cupCaption").innerText = `${b.name} masuk! Tambah add-on atau terus masuk troli.`;
+      renderBuilderOptions();
+    }
+
+    function toggleAddon(id) {
+      if (customState.addons.includes(id)) {
+        customState.addons = customState.addons.filter(x => x !== id);
+      } else {
+        customState.addons.push(id);
+      }
+      renderBuilderOptions();
+    }
+
+    function calcBuilderTotal() {
+      let total = 0;
+      if (customState.base) total += customState.base.price;
+      total += customState.flavour.price;
+      customState.addons.forEach(id => {
+        const a = ADDONS.find(x => x.id === id);
+        if (a) total += a.price;
+      });
+      return total;
+    }
+
+    function updateBuilderPrice() {
+      document.getElementById("builderPrice").innerText = `RM ${calcBuilderTotal().toFixed(2)}`;
+    }
+
+    function submitCustomDrink() {
+      if (!customState.base) {
+        alert("Sila pilih Air Asas (Latte / Chocolate / Matcha) terlebih dahulu!");
+        return;
+      }
+
+      const btn = document.getElementById("builderAddBtn");
+      btn.disabled = true;
+
+      // Klimaks Animasi!
+      if (customState.temp === "Cold") {
+        ["ice1", "ice2", "ice3"].forEach(id => {
+          const el = document.getElementById(id);
+          el.classList.remove("drop");
+          void el.offsetWidth;
+          el.classList.add("drop");
+        });
+        document.getElementById("cupCaption").innerText = "🧊 Splash! Ais dimasukkan...";
+      } else {
+        document.getElementById("steamWrap").classList.add("active");
+        document.getElementById("cupCaption").innerText = "🔥 Sedang dibancuh panas...";
+      }
+
       setTimeout(() => {
-        document.getElementById("intro-curtain").classList.add("lift-up");
-      }, 2100);
-      loadMenuFromSheet();
-    });
+        const addonNames = customState.addons.map(id => ADDONS.find(a => a.id === id)?.name).filter(Boolean);
+        const parts = [customState.temp];
+        if (customState.flavour.id !== "none") parts.push(customState.flavour.name);
+        if (addonNames.length > 0) parts.push(...addonNames);
+
+        const detail = parts.join(" • ");
+        const nama = `Custom ${customState.base.name}`;
+        const harga = calcBuilderTotal();
+        const key = `${nama}|${detail}`;
+
+        const existing = cart.find(c => c.key === key);
+        if (existing) existing.qty += 1;
+        else cart.push({ key, nama, detail, harga, qty: 1 });
+
+        updateCartBar();
+        showToast(`✅ ${nama} ditambah ke troli!`);
+        btn.disabled = false;
+      }, 950);
+    }
+
+    // ===== MENU DINAMIK DARI GOOGLE SHEETS =====
+    function getCatIcon(cat) {
+      const c = cat.toLowerCase();
+      if (c === "semua") return "📋";
+      if (c.includes("air") || c.includes("kopi")) return "☕";
+      if (c.includes("makanan")) return "🍽️";
+      if (c.includes("snack")) return "🍟";
+      if (c.includes("console")) return "🎮";
+      return "✨";
+    }
 
     async function loadMenuFromSheet() {
       try {
@@ -597,15 +1156,13 @@
         renderSubCats();
         renderMenu();
       } catch (e) {
-        document.getElementById("menuContainer").innerHTML = `<div class="empty-msg">Gagal memuatkan menu dari Google Sheets. Sila cuba sebentar lagi.</div>`;
+        document.getElementById("menuContainer").innerHTML = `<div class="empty-msg">Gagal memuatkan menu dari Google Sheets.</div>`;
       }
     }
 
     function renderMainCats() {
       const existing = [...new Set(menuData.map(i => i.Kategori_Besar))];
-      const ordered = [...new Set([...MAIN_ORDER.filter(c => existing.includes(c)), ...existing])];
-      const list = ["Semua", ...ordered];
-
+      const list = ["Semua", ...new Set([...MAIN_ORDER, ...existing])];
       document.getElementById("mainCatBar").innerHTML = list.map(c =>
         `<button class="main-cat-btn ${c === activeMainCat ? 'active' : ''}" onclick="setMainCat('${c.replace(/'/g, "\\'")}')">
           <span>${getCatIcon(c)}</span><span>${c}</span>
@@ -622,11 +1179,8 @@
     }
 
     function renderSubCats() {
-      const filtered = activeMainCat === "Semua"
-        ? menuData
-        : menuData.filter(i => i.Kategori_Besar === activeMainCat);
+      const filtered = activeMainCat === "Semua" ? menuData : menuData.filter(i => i.Kategori_Besar === activeMainCat);
       const subs = ["Semua", ...new Set(filtered.map(i => i.Sub_Kategori))];
-
       document.getElementById("catNav").innerHTML = subs.map(s =>
         `<button class="cat-btn ${s === activeSubCat ? 'active' : ''}" onclick="setSubCat('${s.replace(/'/g, "\\'")}')">${s}</button>`
       ).join("");
@@ -651,21 +1205,15 @@
     function renderMenu() {
       const container = document.getElementById("menuContainer");
       const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-
       let list = menuData;
       if (activeMainCat !== "Semua") list = list.filter(i => i.Kategori_Besar === activeMainCat);
       if (activeSubCat !== "Semua") list = list.filter(i => i.Sub_Kategori === activeSubCat);
       if (query) {
-        list = list.filter(i =>
-          i.Nama.toLowerCase().includes(query) ||
-          i.Deskripsi.toLowerCase().includes(query) ||
-          i.Sub_Kategori.toLowerCase().includes(query) ||
-          i.Kategori_Besar.toLowerCase().includes(query)
-        );
+        list = list.filter(i => i.Nama.toLowerCase().includes(query) || i.Deskripsi.toLowerCase().includes(query) || i.Sub_Kategori.toLowerCase().includes(query));
       }
 
       if (list.length === 0) {
-        container.innerHTML = `<div class="empty-msg">Tiada menu dijumpai.</div>`;
+        container.innerHTML = `<div class="empty-msg">Belum ada menu tersedia dalam kategori ini — akan datang!</div>`;
         return;
       }
 
@@ -676,9 +1224,7 @@
           const idx = menuData.indexOf(item);
           const curTemp = selectedTemp[idx] || "";
           const selectHtml = item.Pilihan.length > 0
-            ? `<select class="variant-select" id="var-${idx}">
-                 ${item.Pilihan.map(p => `<option value="${p}">${p}</option>`).join("")}
-               </select>`
+            ? `<select class="variant-select" id="var-${idx}">${item.Pilihan.map(p => `<option value="${p}">${p}</option>`).join("")}</select>`
             : "";
 
           let tempHtml = "";
@@ -708,7 +1254,6 @@
             </div>
           `;
         }).join("");
-
         return `<h2 class="section-title">${sub}</h2><div class="menu-grid">${cardsHtml}</div>`;
       }).join("");
     }
@@ -717,14 +1262,9 @@
       const item = menuData[idx];
       let temp = "";
       if (item.Suhu === "Hot/Cold") {
-        if (!selectedTemp[idx]) {
-          alert(`Sila pilih Hot atau Cold untuk "${item.Nama}" terlebih dahulu.`);
-          return;
-        }
+        if (!selectedTemp[idx]) { alert(`Sila pilih Hot atau Cold untuk "${item.Nama}" terlebih dahulu.`); return; }
         temp = selectedTemp[idx];
-      } else if (item.Suhu === "Cold") {
-        temp = "Cold";
-      }
+      } else if (item.Suhu === "Cold") temp = "Cold";
 
       const varEl = document.getElementById(`var-${idx}`);
       const variant = varEl ? varEl.value : "";
@@ -806,7 +1346,6 @@
         const receiptBase64 = file ? await fileToBase64(file) : "";
         const total = cart.reduce((sum, i) => sum + (i.harga * i.qty), 0);
         const note = document.getElementById("custNote").value.trim();
-
         let itemsText = cart.map(i => `${i.qty}x ${i.nama}${i.detail ? ' (' + i.detail + ')' : ''} - RM${(i.harga * i.qty).toFixed(2)}`).join("\n");
         if (note) itemsText += `\n\nNota Khas: ${note}`;
 
