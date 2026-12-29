@@ -20,7 +20,7 @@
       --text-muted: #765F50;
       --border: #E8DCCF;
       --success: #2E7D32;
-      --shadow: 0 8px 24px rgba(59, 35, 20, 0.07);
+      --shadow: 0 8px 24px rgba(59, 35, 20, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,7 +28,7 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--cream-bg);
       color: var(--text-main);
-      padding-bottom: 100px;
+      padding-bottom: 110px;
       overflow-x: hidden;
     }
 
@@ -80,11 +80,32 @@
     }
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0) scale(1); } }
 
+    /* ===== TOAST NOTIFICATION ===== */
+    #toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--espresso);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      z-index: 500;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
     /* ===== HEADER ===== */
     header {
       background: linear-gradient(180deg, var(--espresso) 0%, var(--coffee-dark) 100%);
       color: var(--cream-bg);
-      padding: 28px 20px 36px;
+      padding: 28px 20px 30px;
       text-align: center;
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
@@ -101,19 +122,85 @@
     }
     header h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; letter-spacing: 2px; }
     header p { font-size: 0.88rem; color: var(--caramel); font-style: italic; margin-top: 4px; }
+    .info-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(198, 139, 89, 0.45);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      color: #FFF3E4;
+      letter-spacing: 0.3px;
+    }
 
-    /* ===== CATEGORY NAV ===== */
+    /* ===== SEARCH BAR ===== */
+    .search-wrap {
+      max-width: 900px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      outline: none;
+      box-shadow: 0 4px 12px rgba(59, 35, 20, 0.04);
+    }
+    .search-input:focus { border-color: var(--caramel); }
+
+    /* ===== KATEGORI BESAR ===== */
+    .main-cat-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 14px 16px 6px;
+      scrollbar-width: none;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .main-cat-bar::-webkit-scrollbar { display: none; }
+    .main-cat-btn {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--cream-card);
+      color: var(--espresso);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(59, 35, 20, 0.04);
+    }
+    .main-cat-btn.active {
+      background: var(--espresso);
+      color: #fff;
+      border-color: var(--espresso);
+      transform: translateY(-1px);
+    }
+
+    /* ===== SUB-CATEGORY NAV ===== */
     .cat-nav {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 16px 16px 8px;
+      padding: 8px 16px 10px;
       scrollbar-width: none;
       position: sticky;
       top: 0;
-      background: rgba(251, 247, 242, 0.92);
+      background: rgba(251, 247, 242, 0.94);
       backdrop-filter: blur(8px);
       z-index: 50;
+      max-width: 900px;
+      margin: 0 auto;
     }
     .cat-nav::-webkit-scrollbar { display: none; }
     .cat-btn {
@@ -121,19 +208,20 @@
       border: 1px solid var(--border);
       background: var(--cream-card);
       color: var(--coffee-dark);
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.83rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .cat-btn.active { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+    .cat-btn.active { background: var(--caramel); color: #fff; border-color: var(--caramel); }
 
     /* ===== MENU CONTAINER ===== */
-    .container { max-width: 900px; margin: 0 auto; padding: 12px 16px; }
+    .container { max-width: 900px; margin: 0 auto; padding: 6px 16px 24px; }
     .section-title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
+      font-size: 1.28rem;
       color: var(--espresso);
       margin: 22px 0 12px;
       display: flex;
@@ -151,22 +239,24 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(59, 35, 20, 0.11); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card h3 { font-size: 1.02rem; font-weight: 700; color: var(--espresso); }
+    .card h3 { font-size: 1rem; font-weight: 700; color: var(--espresso); line-height: 1.3; }
     .price-badge {
       background: var(--cream-soft);
       color: var(--coffee-dark);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       padding: 4px 10px;
       border-radius: 10px;
       white-space: nowrap;
     }
-    .card-desc { font-size: 0.8rem; color: var(--text-muted); margin: 6px 0 12px; line-height: 1.4; }
+    .card-desc { font-size: 0.8rem; color: var(--text-muted); margin: 6px 0 12px; line-height: 1.45; }
     .variant-select {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--cream-bg);
@@ -197,7 +287,7 @@
       font-size: 0.75rem;
       color: #2B6CB0;
       background: #EBF8FF;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 8px;
       margin-bottom: 10px;
       font-weight: 600;
@@ -212,8 +302,27 @@
       font-weight: 600;
       font-size: 0.86rem;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
     .add-btn:hover { background: var(--espresso); }
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 40px 16px;
+      font-size: 0.92rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 20px 16px 10px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--border);
+      max-width: 900px;
+      margin: 20px auto 0;
+    }
+    footer strong { color: var(--espresso); }
 
     /* ===== FLOATING CART BAR ===== */
     .cart-bar {
@@ -245,7 +354,7 @@
       margin-right: 8px;
     }
 
-    /* ===== MODAL OVERLAY (POP-UP UMUM) ===== */
+    /* ===== MODAL OVERLAY ===== */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -278,33 +387,6 @@
       cursor: pointer;
       color: var(--espresso);
     }
-
-    /* Style Option Card dalam Pop-Up Kopi Kampung */
-    .option-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--coffee-dark);
-      margin: 14px 0 8px;
-    }
-    .choice-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      padding: 12px 14px;
-      border-radius: 14px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .choice-card.selected {
-      border-color: var(--caramel);
-      background: #FFF9F2;
-    }
-    .choice-card strong { color: var(--espresso); font-size: 0.92rem; }
-    .choice-card span { color: var(--coffee-mid); font-weight: 700; font-size: 0.88rem; }
-
     .cart-item {
       display: flex;
       justify-content: space-between;
@@ -326,14 +408,16 @@
     .total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem; margin: 14px 0; color: var(--espresso); }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: var(--coffee-dark); }
-    .form-group input {
+    .form-group input, .form-group textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
       font-size: 0.9rem;
+      font-family: inherit;
     }
+    .form-group textarea { resize: vertical; min-height: 60px; }
     .qr-box {
       background: #fff;
       border: 1.5px dashed var(--caramel);
@@ -369,15 +453,35 @@
     <div class="intro-tagline">from our pondok to your hand</div>
   </div>
 
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast"></div>
+
   <!-- HEADER -->
   <header>
     <img src="logo.png" alt="Logo Pondok Kopi" class="brand-logo" onerror="this.style.display='none'">
     <h1>PONDOK KOPI</h1>
     <p>from our pondok to your hand</p>
+    <div class="info-pill">Order terus dari meja • Bayar guna DuitNow / TNG</div>
   </header>
 
+  <!-- KOTAK CARIAN -->
+  <div class="search-wrap">
+    <input type="text" class="search-input" id="searchInput" placeholder="Cari kopi, matcha, makanan, snack atau console..." oninput="renderMenu()" />
+  </div>
+
+  <!-- KATEGORI BESAR -->
+  <div class="main-cat-bar" id="mainCatBar"></div>
+  <!-- SUB KATEGORI -->
   <div class="cat-nav" id="catNav"></div>
-  <div class="container" id="menuContainer"></div>
+  <!-- SENARAI MENU -->
+  <div class="container" id="menuContainer">
+    <div class="empty-msg">Memuatkan menu terkini...</div>
+  </div>
+
+  <footer>
+    <strong>PONDOK KOPI</strong> — from our pondok to your hand<br />
+    Terima kasih kerana menyokong kami!
+  </footer>
 
   <!-- BAR TROLI -->
   <div class="cart-bar" id="cartBar" onclick="openCheckout()">
@@ -386,30 +490,6 @@
       <span>Lihat Pesanan</span>
     </div>
     <strong id="cartBarTotal">RM 0.00</strong>
-  </div>
-
-  <!-- POP-UP PILIHAN KOPI KAMPUNG 434 ORI MUOR -->
-  <div class="modal-overlay" id="customModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2 id="customTitle">Kopi Kampung 434 Ori Muor</h2>
-        <button class="close-btn" onclick="closeCustomModal()">×</button>
-      </div>
-      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px;">
-        Sila lengkapkan pilihan di bawah sebelum masukkan ke troli.
-      </p>
-
-      <div class="option-label">1. Pilihan Bancuhan (Wajib)</div>
-      <div id="customOptionsList"></div>
-
-      <div class="option-label">2. Pilihan Suhu — Sama Harga (Wajib)</div>
-      <div class="temp-group">
-        <button type="button" id="popHot" class="temp-btn" onclick="pickPopupTemp('Hot')">🔥 Panas (Hot)</button>
-        <button type="button" id="popCold" class="temp-btn" onclick="pickPopupTemp('Cold')">🧊 Sejuk (Cold)</button>
-      </div>
-
-      <button type="button" class="submit-btn" onclick="confirmCustomAdd()">+ Tambah ke Troli</button>
-    </div>
   </div>
 
   <!-- MODAL CHECKOUT -->
@@ -439,6 +519,10 @@
           <label>Number Meja / Takeaway *</label>
           <input type="text" id="custTable" required placeholder="Contoh: Meja 3 / Takeaway" />
         </div>
+        <div class="form-group">
+          <label>Nota Khas (Jika ada)</label>
+          <textarea id="custNote" placeholder="Contoh: Kurang manis, ais sikit, extra sambal..."></textarea>
+        </div>
 
         <div class="qr-box">
           <strong style="color: var(--espresso); font-size: 0.9rem;">Imbas DuitNow / TNG Business QR</strong>
@@ -459,78 +543,98 @@
   </div>
 
   <script>
-    // URL Web App Google Apps Script kau (dah siap disambung)
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzA4hriDefpgMMhrdyeVYUsKsJBZHgyt0ADmQ6RdYLM4HVq9WV3j6472vYGsWwzv0FU/exec";
 
-    const menuData = [
-      // 1. Coffee Series (Kopi Kampung 434 Ori Muor 1 kad sahaja dengan pop-up)
-      {
-        Kategori: "Coffee Series",
-        Nama: "Kopi Kampung 434 Ori Muor",
-        HargaLabel: "Dari RM 3.00",
-        Harga: 3.00,
-        Deskripsi: "Kopi Kampung 434 asli Muor. Pilih Kopi O (tanpa susu) atau Kopi Susu.",
-        hasPopup: true,
-        popupChoices: [
-          { label: "Kopi O (Tanpa Susu)", harga: 3.00 },
-          { label: "Kopi Susu (Berkrim)", harga: 4.00 }
-        ],
-        hasTemp: true,
-        Pilihan: []
-      },
-      { Kategori: "Coffee Series", Nama: "Americano", Harga: 6.00, Deskripsi: "Espresso segar dengan air. Panas & sejuk sama harga.", hasTemp: true, Pilihan: [] },
-      { Kategori: "Coffee Series", Nama: "Latte", Harga: 8.00, Deskripsi: "Espresso klasik dengan susu segar berkrim.", hasTemp: true, Pilihan: [] },
-      { Kategori: "Coffee Series", Nama: "Flavoured Latte", Harga: 9.00, Deskripsi: "Pilih perisa kegemaran anda.", hasTemp: true, Pilihan: ["Caramel Latte", "Vanilla Latte", "Hazelnut Latte", "Salted Caramel Latte"] },
-
-      // 2. Chocolate Series
-      { Kategori: "Chocolate Series", Nama: "Chocolate", Harga: 7.00, Deskripsi: "Coklat pekat & lemak manis.", hasTemp: true, Pilihan: [] },
-      { Kategori: "Chocolate Series", Nama: "Flavoured Chocolate", Harga: 8.00, Deskripsi: "Coklat istimewa dengan perisa pilihan.", hasTemp: true, Pilihan: ["Strawberry Chocolate", "Caramel Chocolate", "Hazelnut Chocolate", "Salted Caramel Chocolate"] },
-
-      // 3. Matcha Series
-      { Kategori: "Matcha Series", Nama: "Matcha", Harga: 8.00, Deskripsi: "Matcha segar dengan susu berkrim.", hasTemp: true, Pilihan: [] },
-      { Kategori: "Matcha Series", Nama: "Flavoured Matcha", Harga: 9.00, Deskripsi: "Gabungan matcha dengan sirap pilihan.", hasTemp: true, Pilihan: ["Strawberry Matcha", "Vanilla Matcha", "Caramel Matcha"] },
-
-      // 4. Fresh Milk Series (Cold sahaja)
-      { Kategori: "Fresh Milk Series", Nama: "Flavoured Fresh Milk", Harga: 6.00, Deskripsi: "Susu segar sejuk dengan perisa pilihan.", hasTemp: false, Pilihan: ["Strawberry Milk", "Caramel Milk", "Vanilla Milk"] },
-
-      // 5. Teh Series
-      { Kategori: "Teh Series", Nama: "Teh Series 1", Harga: 3.00, Deskripsi: "Cup kecil sahaja.", hasTemp: true, Pilihan: [] },
-      { Kategori: "Teh Series", Nama: "Teh Series 2", Harga: 3.00, Deskripsi: "Cup kecil sahaja.", hasTemp: true, Pilihan: [] },
-      { Kategori: "Teh Series", Nama: "Teh Series 3", Harga: 3.00, Deskripsi: "Cup kecil sahaja.", hasTemp: true, Pilihan: [] },
-
-      // 6. Refreshing Kampung (Cold sahaja)
-      { Kategori: "Refreshing Kampung", Nama: "Oren", Harga: 6.00, Deskripsi: "Minuman oren sejuk menyegarkan.", hasTemp: false, Pilihan: [] },
-      { Kategori: "Refreshing Kampung", Nama: "Ice Cream Soda", Harga: 6.00, Deskripsi: "Air soda manis klasik.", hasTemp: false, Pilihan: [] },
-      { Kategori: "Refreshing Kampung", Nama: "Sarsi", Harga: 6.00, Deskripsi: "Air sarsi kampung menyegarkan.", hasTemp: false, Pilihan: [] }
-    ];
-
+    let menuData = [];
     let cart = [];
     let selectedTemp = {};
-    let activeCategory = "Semua";
+    let activeMainCat = "Semua";
+    let activeSubCat = "Semua";
+    let toastTimer;
 
-    // State untuk pop-up Kopi Kampung
-    let popupItemIdx = null;
-    let popupChoiceIdx = null;
-    let popupTemp = "";
+    const MAIN_ORDER = ["Air", "Makanan", "Snack", "Console"];
+
+    function getCatIcon(cat) {
+      const c = cat.toLowerCase();
+      if (c === "semua") return "📋";
+      if (c.includes("air") || c.includes("kopi") || c.includes("drink")) return "☕";
+      if (c.includes("makanan") || c.includes("food")) return "🍽️";
+      if (c.includes("snack") || c.includes("snek")) return "🍟";
+      if (c.includes("console") || c.includes("game") || c.includes("ps")) return "🎮";
+      if (c.includes("dessert") || c.includes("kek")) return "🍰";
+      return "✨";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.innerText = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
 
     window.addEventListener("load", () => {
       setTimeout(() => {
         document.getElementById("intro-curtain").classList.add("lift-up");
       }, 2100);
-      renderCategories();
-      renderMenu();
+      loadMenuFromSheet();
     });
 
-    function renderCategories() {
-      const cats = ["Semua", ...new Set(menuData.map(i => i.Kategori))];
-      document.getElementById("catNav").innerHTML = cats.map(c =>
-        `<button class="cat-btn ${c === activeCategory ? 'active' : ''}" onclick="filterCategory('${c}')">${c}</button>`
+    async function loadMenuFromSheet() {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        const raw = await res.json();
+        menuData = raw.map(item => ({
+          Kategori_Besar: String(item.Kategori_Besar || "Air").trim(),
+          Sub_Kategori: String(item.Sub_Kategori || "Lain-lain").trim(),
+          Nama: String(item.Nama || "").trim(),
+          Harga: Number(item.Harga || 0),
+          Deskripsi: String(item.Deskripsi || "").trim(),
+          Suhu: String(item.Suhu || "Tiada").trim(),
+          Pilihan: item.Pilihan ? String(item.Pilihan).split(",").map(s => s.trim()).filter(Boolean) : []
+        }));
+        renderMainCats();
+        renderSubCats();
+        renderMenu();
+      } catch (e) {
+        document.getElementById("menuContainer").innerHTML = `<div class="empty-msg">Gagal memuatkan menu dari Google Sheets. Sila cuba sebentar lagi.</div>`;
+      }
+    }
+
+    function renderMainCats() {
+      const existing = [...new Set(menuData.map(i => i.Kategori_Besar))];
+      const ordered = [...new Set([...MAIN_ORDER.filter(c => existing.includes(c)), ...existing])];
+      const list = ["Semua", ...ordered];
+
+      document.getElementById("mainCatBar").innerHTML = list.map(c =>
+        `<button class="main-cat-btn ${c === activeMainCat ? 'active' : ''}" onclick="setMainCat('${c.replace(/'/g, "\\'")}')">
+          <span>${getCatIcon(c)}</span><span>${c}</span>
+        </button>`
       ).join("");
     }
 
-    function filterCategory(cat) {
-      activeCategory = cat;
-      renderCategories();
+    function setMainCat(cat) {
+      activeMainCat = cat;
+      activeSubCat = "Semua";
+      renderMainCats();
+      renderSubCats();
+      renderMenu();
+    }
+
+    function renderSubCats() {
+      const filtered = activeMainCat === "Semua"
+        ? menuData
+        : menuData.filter(i => i.Kategori_Besar === activeMainCat);
+      const subs = ["Semua", ...new Set(filtered.map(i => i.Sub_Kategori))];
+
+      document.getElementById("catNav").innerHTML = subs.map(s =>
+        `<button class="cat-btn ${s === activeSubCat ? 'active' : ''}" onclick="setSubCat('${s.replace(/'/g, "\\'")}')">${s}</button>`
+      ).join("");
+    }
+
+    function setSubCat(sub) {
+      activeSubCat = sub;
+      renderSubCats();
       renderMenu();
     }
 
@@ -546,51 +650,53 @@
 
     function renderMenu() {
       const container = document.getElementById("menuContainer");
-      const catsToShow = activeCategory === "Semua"
-        ? [...new Set(menuData.map(i => i.Kategori))]
-        : [activeCategory];
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
 
-      container.innerHTML = catsToShow.map(cat => {
-        const items = menuData.filter(i => i.Kategori === cat);
+      let list = menuData;
+      if (activeMainCat !== "Semua") list = list.filter(i => i.Kategori_Besar === activeMainCat);
+      if (activeSubCat !== "Semua") list = list.filter(i => i.Sub_Kategori === activeSubCat);
+      if (query) {
+        list = list.filter(i =>
+          i.Nama.toLowerCase().includes(query) ||
+          i.Deskripsi.toLowerCase().includes(query) ||
+          i.Sub_Kategori.toLowerCase().includes(query) ||
+          i.Kategori_Besar.toLowerCase().includes(query)
+        );
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-msg">Tiada menu dijumpai.</div>`;
+        return;
+      }
+
+      const subGroups = [...new Set(list.map(i => i.Sub_Kategori))];
+      container.innerHTML = subGroups.map(sub => {
+        const items = list.filter(i => i.Sub_Kategori === sub);
         const cardsHtml = items.map(item => {
           const idx = menuData.indexOf(item);
-          const priceDisplay = item.HargaLabel ? item.HargaLabel : `RM ${Number(item.Harga).toFixed(2)}`;
-
-          if (item.hasPopup) {
-            return `
-              <div class="card">
-                <div>
-                  <div class="card-top">
-                    <h3>${item.Nama}</h3>
-                    <span class="price-badge">${priceDisplay}</span>
-                  </div>
-                  <p class="card-desc">${item.Deskripsi}</p>
-                </div>
-                <button class="add-btn" onclick="openCustomModal(${idx})">Pilih Bancuhan & Suhu</button>
-              </div>
-            `;
-          }
-
           const curTemp = selectedTemp[idx] || "";
-          const selectHtml = item.Pilihan && item.Pilihan.length > 0
+          const selectHtml = item.Pilihan.length > 0
             ? `<select class="variant-select" id="var-${idx}">
                  ${item.Pilihan.map(p => `<option value="${p}">${p}</option>`).join("")}
                </select>`
             : "";
 
-          const tempHtml = item.hasTemp
-            ? `<div class="temp-group">
-                 <button type="button" id="hot-${idx}" class="temp-btn ${curTemp === 'Hot' ? 'selected' : ''}" onclick="pickTemp(${idx}, 'Hot')">🔥 Hot</button>
-                 <button type="button" id="cold-${idx}" class="temp-btn ${curTemp === 'Cold' ? 'selected' : ''}" onclick="pickTemp(${idx}, 'Cold')">🧊 Cold</button>
-               </div>`
-            : `<span class="cold-only-badge">🧊 Cold Sahaja</span>`;
+          let tempHtml = "";
+          if (item.Suhu === "Hot/Cold") {
+            tempHtml = `<div class="temp-group">
+              <button type="button" id="hot-${idx}" class="temp-btn ${curTemp === 'Hot' ? 'selected' : ''}" onclick="pickTemp(${idx}, 'Hot')">🔥 Hot</button>
+              <button type="button" id="cold-${idx}" class="temp-btn ${curTemp === 'Cold' ? 'selected' : ''}" onclick="pickTemp(${idx}, 'Cold')">🧊 Cold</button>
+            </div>`;
+          } else if (item.Suhu === "Cold") {
+            tempHtml = `<span class="cold-only-badge">🧊 Cold Sahaja</span>`;
+          }
 
           return `
             <div class="card">
               <div>
                 <div class="card-top">
                   <h3>${item.Nama}</h3>
-                  <span class="price-badge">${priceDisplay}</span>
+                  <span class="price-badge">RM ${item.Harga.toFixed(2)}</span>
                 </div>
                 <p class="card-desc">${item.Deskripsi}</p>
               </div>
@@ -603,91 +709,34 @@
           `;
         }).join("");
 
-        return `<h2 class="section-title">${cat}</h2><div class="menu-grid">${cardsHtml}</div>`;
+        return `<h2 class="section-title">${sub}</h2><div class="menu-grid">${cardsHtml}</div>`;
       }).join("");
     }
 
-    // ===== FUNGSI POP-UP KOPI KAMPUNG =====
-    function openCustomModal(idx) {
-      popupItemIdx = idx;
-      popupChoiceIdx = null;
-      popupTemp = "";
-      const item = menuData[idx];
-      document.getElementById("customTitle").innerText = item.Nama;
-      document.getElementById("popHot").classList.remove("selected");
-      document.getElementById("popCold").classList.remove("selected");
-      renderPopupChoices();
-      document.getElementById("customModal").classList.add("open");
-    }
-
-    function closeCustomModal() {
-      document.getElementById("customModal").classList.remove("open");
-    }
-
-    function renderPopupChoices() {
-      const item = menuData[popupItemIdx];
-      document.getElementById("customOptionsList").innerHTML = item.popupChoices.map((c, cIdx) => `
-        <div class="choice-card ${popupChoiceIdx === cIdx ? 'selected' : ''}" onclick="pickPopupChoice(${cIdx})">
-          <strong>${c.label}</strong>
-          <span>RM ${c.harga.toFixed(2)}</span>
-        </div>
-      `).join("");
-    }
-
-    function pickPopupChoice(cIdx) {
-      popupChoiceIdx = cIdx;
-      renderPopupChoices();
-    }
-
-    function pickPopupTemp(temp) {
-      popupTemp = temp;
-      document.getElementById("popHot").classList.toggle("selected", temp === "Hot");
-      document.getElementById("popCold").classList.toggle("selected", temp === "Cold");
-    }
-
-    function confirmCustomAdd() {
-      if (popupChoiceIdx === null) {
-        alert("Sila pilih Kopi O (Tanpa Susu) atau Kopi Susu (Berkrim) terlebih dahulu.");
-        return;
-      }
-      if (!popupTemp) {
-        alert("Sila pilih Panas (Hot) atau Sejuk (Cold) terlebih dahulu.");
-        return;
-      }
-      const item = menuData[popupItemIdx];
-      const choice = item.popupChoices[popupChoiceIdx];
-      const detail = `${choice.label} • ${popupTemp}`;
-      const key = `${item.Nama}|${detail}`;
-
-      const existing = cart.find(c => c.key === key);
-      if (existing) existing.qty += 1;
-      else cart.push({ key, nama: item.Nama, detail, harga: choice.harga, qty: 1 });
-
-      updateCartBar();
-      closeCustomModal();
-    }
-
-    // ===== FUNGSI TAMBAH BIASA =====
     function addToCart(idx) {
       const item = menuData[idx];
-      let temp = "Cold";
-      if (item.hasTemp) {
+      let temp = "";
+      if (item.Suhu === "Hot/Cold") {
         if (!selectedTemp[idx]) {
           alert(`Sila pilih Hot atau Cold untuk "${item.Nama}" terlebih dahulu.`);
           return;
         }
         temp = selectedTemp[idx];
+      } else if (item.Suhu === "Cold") {
+        temp = "Cold";
       }
+
       const varEl = document.getElementById(`var-${idx}`);
       const variant = varEl ? varEl.value : "";
-      const detail = [variant, item.hasTemp ? temp : "Cold"].filter(Boolean).join(" • ");
+      const detail = [variant, temp].filter(Boolean).join(" • ");
       const key = `${item.Nama}|${detail}`;
 
       const existing = cart.find(c => c.key === key);
       if (existing) existing.qty += 1;
-      else cart.push({ key, nama: item.Nama, detail, harga: Number(item.Harga), qty: 1 });
+      else cart.push({ key, nama: item.Nama, detail, harga: item.Harga, qty: 1 });
 
       updateCartBar();
+      showToast(`✅ ${item.Nama} ditambah ke troli`);
     }
 
     function changeQty(idx, delta) {
@@ -722,7 +771,7 @@
         <div class="cart-item">
           <div>
             <strong>${item.nama}</strong>
-            <div style="font-size:0.78rem;color:var(--text-muted)">${item.detail}</div>
+            ${item.detail ? `<div style="font-size:0.78rem;color:var(--text-muted)">${item.detail}</div>` : ""}
             <div style="font-size:0.8rem;color:var(--coffee-mid)">RM ${(item.harga * item.qty).toFixed(2)}</div>
           </div>
           <div class="qty-controls">
@@ -756,7 +805,10 @@
         const file = document.getElementById("receiptFile").files[0];
         const receiptBase64 = file ? await fileToBase64(file) : "";
         const total = cart.reduce((sum, i) => sum + (i.harga * i.qty), 0);
-        const itemsText = cart.map(i => `${i.qty}x ${i.nama} (${i.detail}) - RM${(i.harga * i.qty).toFixed(2)}`).join("\n");
+        const note = document.getElementById("custNote").value.trim();
+
+        let itemsText = cart.map(i => `${i.qty}x ${i.nama}${i.detail ? ' (' + i.detail + ')' : ''} - RM${(i.harga * i.qty).toFixed(2)}`).join("\n");
+        if (note) itemsText += `\n\nNota Khas: ${note}`;
 
         const payload = {
           name: document.getElementById("custName").value.trim(),
