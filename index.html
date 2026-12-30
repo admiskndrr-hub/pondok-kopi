@@ -28,24 +28,17 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--cream-bg);
       color: var(--text-main);
-      padding-bottom: 110px;
+      padding-bottom: 100px;
       overflow-x: hidden;
     }
     .hidden { display: none !important; }
 
     /* ===== INTRO CURTAIN REVEAL ===== */
     #intro-curtain {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: linear-gradient(160deg, var(--espresso) 0%, #24140A 100%);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--cream-soft);
-      text-align: center;
-      padding: 24px;
+      z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--cream-soft); text-align: center; padding: 24px;
       transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
     }
     #intro-curtain.lift-up { transform: translateY(-100%); }
@@ -79,26 +72,26 @@
     /* ===== HEADER ===== */
     header {
       background: linear-gradient(180deg, var(--espresso) 0%, var(--coffee-dark) 100%);
-      color: var(--cream-bg); padding: 24px 20px 28px; text-align: center;
-      border-bottom-left-radius: 28px; border-bottom-right-radius: 28px;
+      color: var(--cream-bg); padding: 18px 20px 22px; text-align: center;
+      border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
       box-shadow: var(--shadow); position: relative;
     }
     .back-home-btn {
-      position: absolute; left: 16px; top: 20px;
+      position: absolute; left: 14px; top: 18px;
       background: rgba(255,255,255,0.14); border: 1px solid rgba(198,139,89,0.5);
-      color: #FFF3E4; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem;
+      color: #FFF3E4; padding: 6px 12px; border-radius: 999px; font-size: 0.76rem;
       font-weight: 600; cursor: pointer;
     }
     .brand-logo {
-      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--caramel); background: var(--cream-soft); margin-bottom: 8px;
+      width: 58px; height: 58px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--caramel); background: var(--cream-soft); margin-bottom: 6px;
     }
-    header h1 { font-family: 'Playfair Display', serif; font-size: 1.75rem; letter-spacing: 2px; }
-    header p { font-size: 0.85rem; color: var(--caramel); font-style: italic; margin-top: 3px; }
+    header h1 { font-family: 'Playfair Display', serif; font-size: 1.45rem; letter-spacing: 2px; }
+    header p { font-size: 0.78rem; color: var(--caramel); font-style: italic; margin-top: 2px; }
 
     /* ===== HOME SCREEN ===== */
-    .home-wrap { max-width: 560px; margin: 28px auto; padding: 0 18px; text-align: center; }
-    .home-welcome { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--espresso); margin-bottom: 6px; }
+    .home-wrap { max-width: 540px; margin: 28px auto; padding: 0 18px; text-align: center; }
+    .home-welcome { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--espresso); margin-bottom: 6px; }
     .home-sub { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5; }
     .home-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     .home-card {
@@ -124,104 +117,89 @@
       text-transform: uppercase; letter-spacing: 0.5px;
     }
 
-    /* ===== 3D STUDIO STAGE (BUILDER) ===== */
-    .builder-wrap { max-width: 560px; margin: 18px auto 0; padding: 0 16px; }
+    /* ===== FULL-FOCUS WIZARD BUILDER (NO SCROLL) ===== */
+    .builder-wrap {
+      max-width: 520px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+    .wizard-progress {
+      display: flex; gap: 6px; margin-bottom: 10px;
+    }
+    .prog-dot {
+      flex: 1; height: 5px; border-radius: 999px; background: var(--border);
+      transition: background 0.35s ease;
+    }
+    .prog-dot.done { background: var(--caramel); }
+    .prog-dot.active { background: var(--espresso); }
+
     .stage-box {
       background: radial-gradient(circle at 50% 35%, #FFFDF9 0%, #EDE0D2 58%, #D8C3AE 100%);
       border: 1px solid #DFCEBE;
       border-radius: 26px;
-      padding: 28px 16px 22px;
+      padding: 18px 14px 16px;
       text-align: center;
       position: relative;
       box-shadow: 0 14px 34px rgba(59, 35, 20, 0.14), inset 0 2px 10px rgba(255,255,255,0.8);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       overflow: hidden;
     }
     .live-price-tag {
-      position: absolute; top: 14px; right: 14px; background: var(--espresso); color: #FFF8F0;
-      padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+      position: absolute; top: 12px; right: 12px; background: var(--espresso); color: #FFF8F0;
+      padding: 5px 13px; border-radius: 999px; font-weight: 700; font-size: 0.86rem;
       box-shadow: 0 4px 12px rgba(59,35,20,0.22); z-index: 20;
     }
+    .level-tag {
+      position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.85); color: var(--espresso);
+      padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 0.74rem;
+      border: 1px solid var(--border); z-index: 20;
+    }
+
     .cup-stage {
-      height: 245px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      position: relative;
-      padding-bottom: 14px;
-      perspective: 900px;
-      cursor: grab;
+      height: 225px;
+      display: flex; align-items: flex-end; justify-content: center;
+      position: relative; padding-bottom: 10px;
+      perspective: 900px; cursor: grab;
     }
     .cup-3d-wrap {
-      position: relative;
-      width: 140px;
-      height: 215px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      transform-style: preserve-3d;
-      transition: transform 0.15s ease-out;
+      position: relative; width: 140px; height: 205px;
+      display: flex; align-items: flex-end; justify-content: center;
+      transform-style: preserve-3d; transition: transform 0.15s ease-out;
       will-change: transform;
     }
     .table-shadow {
-      position: absolute;
-      bottom: 4px;
-      left: 50%;
-      transform: translateX(-50%) rotateX(75deg);
-      width: 142px;
-      height: 44px;
+      position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%) rotateX(75deg);
+      width: 140px; height: 40px;
       background: radial-gradient(ellipse at center, rgba(43,26,16,0.42) 0%, rgba(43,26,16,0) 70%);
-      border-radius: 50%;
-      z-index: 0;
+      border-radius: 50%; z-index: 0;
     }
 
     /* Aliran Tuang */
     .pour-stream {
-      position: absolute;
-      top: -15px;
-      left: 50%;
-      transform: translateX(-50%) translateZ(18px);
-      width: 12px;
-      height: 0;
-      border-radius: 0 0 10px 10px;
-      z-index: 12;
-      opacity: 0;
+      position: absolute; top: -18px; left: 50%; transform: translateX(-50%) translateZ(18px);
+      width: 12px; height: 0; border-radius: 0 0 10px 10px; z-index: 12; opacity: 0;
       box-shadow: inset -2px 0 4px rgba(0,0,0,0.22), inset 2px 0 4px rgba(255,255,255,0.5);
       transition: height 0.25s ease, opacity 0.2s ease;
     }
-    .pour-stream.pouring { height: 195px; opacity: 1; }
+    .pour-stream.pouring { height: 190px; opacity: 1; }
 
-    /* Ais 3D Realistik (Isometric Block) */
+    /* Ais 3D */
     .ice-cube {
-      position: absolute;
-      width: 32px;
-      height: 30px;
+      position: absolute; width: 32px; height: 30px;
       background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(210,235,248,0.55) 55%, rgba(255,255,255,0.75) 100%);
-      border: 1px solid rgba(255,255,255,0.95);
-      border-radius: 7px;
-      box-shadow:
-        inset 3px 3px 6px rgba(255,255,255,0.95),
-        inset -3px -3px 6px rgba(120,165,195,0.4),
-        4px 6px 12px rgba(43,26,16,0.16);
-      top: -45px;
-      z-index: 7;
-      opacity: 0;
-      backdrop-filter: blur(2px);
-      transform-style: preserve-3d;
+      border: 1px solid rgba(255,255,255,0.95); border-radius: 7px;
+      box-shadow: inset 3px 3px 6px rgba(255,255,255,0.95), inset -3px -3px 6px rgba(120,165,195,0.4), 4px 6px 12px rgba(43,26,16,0.16);
+      top: -45px; z-index: 7; opacity: 0; backdrop-filter: blur(2px);
     }
     .ice-cube::before {
-      content: "";
-      position: absolute;
-      top: -5px; left: 2px; right: 2px; height: 7px;
-      background: rgba(255,255,255,0.88);
-      border-radius: 4px 4px 0 0;
-      transform: skewX(-25deg);
+      content: ""; position: absolute; top: -5px; left: 2px; right: 2px; height: 7px;
+      background: rgba(255,255,255,0.88); border-radius: 4px 4px 0 0; transform: skewX(-25deg);
     }
     @keyframes iceDrop {
       0% { transform: translateY(0) translateZ(14px) rotate(0deg); opacity: 1; }
-      68% { transform: translateY(142px) translateZ(14px) rotate(24deg); opacity: 1; }
-      84% { transform: translateY(128px) translateZ(14px) rotate(14deg); opacity: 1; }
-      100% { transform: translateY(138px) translateZ(14px) rotate(19deg); opacity: 0.94; }
+      68% { transform: translateY(138px) translateZ(14px) rotate(24deg); opacity: 1; }
+      84% { transform: translateY(124px) translateZ(14px) rotate(14deg); opacity: 1; }
+      100% { transform: translateY(134px) translateZ(14px) rotate(19deg); opacity: 0.94; }
     }
     .ice-cube.drop { animation: iceDrop 0.9s cubic-bezier(0.34, 1.32, 0.64, 1) forwards; }
 
@@ -232,12 +210,11 @@
     }
     .steam-wrap.active { opacity: 1; }
     .steam {
-      width: 11px; height: 44px; border-radius: 999px;
+      width: 11px; height: 42px; border-radius: 999px;
       background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 55%, rgba(255,255,255,0) 100%);
-      filter: blur(4px);
-      animation: steamRise 1.8s ease-in-out infinite;
+      filter: blur(4px); animation: steamRise 1.8s ease-in-out infinite;
     }
-    .steam:nth-child(2) { animation-delay: 0.45s; height: 54px; }
+    .steam:nth-child(2) { animation-delay: 0.45s; height: 50px; }
     .steam:nth-child(3) { animation-delay: 0.9s; }
     @keyframes steamRise {
       0% { transform: translateY(18px) scaleX(0.9); opacity: 0; }
@@ -245,30 +222,15 @@
       100% { transform: translateY(-28px) scaleX(1.35); opacity: 0; }
     }
 
-    /* ===== CAWAN COLD 3D ===== */
+    /* CAWAN COLD 3D */
     .cup-cold {
-      position: relative;
-      width: 126px;
-      height: 174px;
-      border: 2px solid rgba(255,255,255,0.85);
-      border-top: none;
+      position: relative; width: 122px; height: 166px;
+      border: 2px solid rgba(255,255,255,0.85); border-top: none;
       border-bottom: 10px solid rgba(255,255,255,0.58);
       border-radius: 8px 8px 34px 34px;
-      background: linear-gradient(90deg,
-        rgba(59,35,20,0.12) 0%,
-        rgba(255,255,255,0.52) 16%,
-        rgba(255,255,255,0.08) 42%,
-        rgba(255,255,255,0.05) 68%,
-        rgba(255,255,255,0.44) 86%,
-        rgba(59,35,20,0.14) 100%);
-      backdrop-filter: blur(5px);
-      overflow: hidden;
-      z-index: 5;
-      box-shadow:
-        inset 0 -16px 24px rgba(255,255,255,0.72),
-        inset 12px 0 18px rgba(255,255,255,0.4),
-        inset -12px 0 18px rgba(59,35,20,0.12),
-        0 18px 28px rgba(59,35,20,0.2);
+      background: linear-gradient(90deg, rgba(59,35,20,0.12) 0%, rgba(255,255,255,0.52) 16%, rgba(255,255,255,0.08) 42%, rgba(255,255,255,0.05) 68%, rgba(255,255,255,0.44) 86%, rgba(59,35,20,0.14) 100%);
+      backdrop-filter: blur(5px); overflow: hidden; z-index: 5;
+      box-shadow: inset 0 -16px 24px rgba(255,255,255,0.72), inset 12px 0 18px rgba(255,255,255,0.4), inset -12px 0 18px rgba(59,35,20,0.12), 0 18px 28px rgba(59,35,20,0.2);
       transform: rotateX(4deg);
     }
     .cup-cold::before {
@@ -276,56 +238,44 @@
       background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.12) 100%);
       border-radius: 999px; z-index: 12; pointer-events: none;
     }
-    .cup-cold::after {
-      content: ""; position: absolute; top: 20px; right: 16px; width: 5px; bottom: 32px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.04) 100%);
-      border-radius: 999px; z-index: 12; pointer-events: none;
-    }
     .cold-rim {
-      position: absolute; bottom: 167px; left: 50%; transform: translateX(-50%) translateZ(10px);
-      width: 128px; height: 22px; border-radius: 50%;
+      position: absolute; bottom: 159px; left: 50%; transform: translateX(-50%) translateZ(10px);
+      width: 124px; height: 22px; border-radius: 50%;
       border: 2.5px solid rgba(255,255,255,0.95);
       background: radial-gradient(ellipse at center, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.45) 100%);
-      z-index: 8;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+      z-index: 8; box-shadow: 0 3px 8px rgba(0,0,0,0.12);
     }
     .straw {
-      position: absolute; width: 10px; height: 210px;
+      position: absolute; width: 10px; height: 200px;
       background: linear-gradient(90deg, #160C06 0%, #563520 42%, #1D1008 100%);
-      bottom: 24px; left: 54%; transform: rotate(11deg) translateZ(6px);
-      border-radius: 5px; z-index: 4;
-      box-shadow: 3px 2px 8px rgba(0,0,0,0.25);
+      bottom: 22px; left: 54%; transform: rotate(11deg) translateZ(6px);
+      border-radius: 5px; z-index: 4; box-shadow: 3px 2px 8px rgba(0,0,0,0.25);
     }
 
-    /* ===== CAWAN HOT 3D ===== */
+    /* CAWAN HOT 3D */
     .cup-hot {
-      position: relative;
-      width: 122px; height: 152px;
+      position: relative; width: 118px; height: 146px;
       background: linear-gradient(90deg, #D9C4AF 0%, #FFFBF5 24%, #FFF6EB 52%, #E8D5C0 84%, #C7AD93 100%);
-      border: 1px solid #CBB299;
-      border-radius: 8px 8px 26px 26px;
+      border: 1px solid #CBB299; border-radius: 8px 8px 26px 26px;
       overflow: hidden; z-index: 5;
       box-shadow: 0 18px 28px rgba(59,35,20,0.24), inset -10px 0 18px rgba(59,35,20,0.12);
       transform: perspective(400px) rotateX(-4deg);
     }
     .hot-lid {
-      position: absolute; bottom: 148px; left: 50%; transform: translateX(-50%) translateZ(12px);
-      width: 136px; height: 24px;
+      position: absolute; bottom: 142px; left: 50%; transform: translateX(-50%) translateZ(12px);
+      width: 132px; height: 24px;
       background: linear-gradient(90deg, #140B06 0%, #52321E 28%, #28170D 68%, #120A05 100%);
-      border-radius: 50% / 35%;
-      z-index: 9;
+      border-radius: 50% / 35%; z-index: 9;
       box-shadow: 0 6px 12px rgba(0,0,0,0.28), inset 0 2px 4px rgba(255,255,255,0.22);
     }
     .hot-sleeve {
-      position: absolute; bottom: 38px; left: 0; right: 0; height: 50px;
+      position: absolute; bottom: 36px; left: 0; right: 0; height: 48px;
       background: linear-gradient(90deg, #7E4E28 0%, #CF9563 28%, #B57A49 68%, #734522 100%);
       display: flex; align-items: center; justify-content: center;
-      color: #FFF8F0; font-family: 'Playfair Display', serif; font-size: 0.72rem; letter-spacing: 1.5px;
-      z-index: 8;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.28);
+      color: #FFF8F0; font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 1.5px;
+      z-index: 8; box-shadow: 0 4px 12px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.28);
     }
 
-    /* ===== CECAIR & PERMUKAAN 3D ===== */
     .liquid-syrup {
       position: absolute; bottom: 0; left: 0; right: 0; height: 0%;
       transition: height 0.75s ease, background 0.4s ease; z-index: 1;
@@ -335,167 +285,117 @@
       transition: height 0.95s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease; z-index: 2;
     }
     .liquid-foam {
-      position: absolute; top: -7px; left: -2px; right: -2px; height: 18px;
-      border-radius: 50%;
+      position: absolute; top: -7px; left: -2px; right: -2px; height: 18px; border-radius: 50%;
       background: radial-gradient(ellipse at center, #FFFFFF 0%, #F5E9D8 65%, #DFCBB2 100%);
-      box-shadow: 0 2px 6px rgba(59,35,20,0.15);
-      opacity: 0;
-      transition: opacity 0.45s ease 0.35s;
+      box-shadow: 0 2px 6px rgba(59,35,20,0.15); opacity: 0; transition: opacity 0.45s ease 0.35s;
     }
     .liquid-base.filled .liquid-foam { opacity: 1; }
-    .cup-caption { font-size: 0.83rem; color: var(--coffee-dark); font-weight: 600; margin-top: 10px; }
 
-    /* ===== PANEL LANGKAH ===== */
-    .step-card {
-      background: var(--cream-card); border: 1px solid var(--border); border-radius: 20px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(59,35,20,0.04);
+    /* PANEL POP-UP WIZARD (LEVEL 1-4) */
+    .wizard-panel {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .step-title { font-size: 0.86rem; font-weight: 700; color: var(--espresso); margin-bottom: 10px; }
-    .chip-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .wizard-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.28rem; color: var(--espresso); text-align: center; margin-bottom: 4px;
+    }
+    .wizard-sub {
+      font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-bottom: 14px;
+    }
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 10px; }
     .chip-btn {
-      flex: 1 1 calc(50% - 8px); min-width: 110px; padding: 10px;
-      border-radius: 12px; border: 1.5px solid var(--border); background: var(--cream-bg);
-      color: var(--espresso); font-size: 0.82rem; font-weight: 600; cursor: pointer; text-align: center;
+      flex: 1 1 calc(50% - 10px); min-width: 110px; padding: 14px 10px;
+      border-radius: 16px; border: 1.5px solid var(--border); background: var(--cream-bg);
+      color: var(--espresso); font-size: 0.88rem; font-weight: 700; cursor: pointer; text-align: center;
+      transition: all 0.16s ease;
     }
-    .chip-btn small { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+    .chip-btn:hover { border-color: var(--caramel); transform: translateY(-2px); }
+    .chip-btn small { display: block; font-size: 0.74rem; color: var(--text-muted); font-weight: 500; margin-top: 3px; }
     .chip-btn.selected { background: var(--espresso); color: #fff; border-color: var(--espresso); }
     .chip-btn.selected small { color: var(--caramel); }
 
     .addon-row {
-      display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
-      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px;
-      background: var(--cream-bg); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: 14px; margin-bottom: 8px;
+      background: var(--cream-bg); cursor: pointer; transition: all 0.15s ease;
     }
     .addon-row.selected { border-color: var(--caramel); background: #FFF6EB; }
-    .addon-row strong { font-size: 0.85rem; color: var(--espresso); }
+    .addon-row strong { font-size: 0.86rem; color: var(--espresso); }
     .addon-row span { font-size: 0.82rem; font-weight: 700; color: var(--coffee-mid); }
+
+    .wizard-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px;
+    }
+    .btn-back {
+      background: var(--cream-soft); color: var(--espresso); border: none;
+      padding: 12px 16px; border-radius: 12px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+    }
+    .btn-finish {
+      flex: 1; background: var(--espresso); color: #fff; border: none;
+      padding: 13px 18px; border-radius: 12px; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+    }
+    .btn-finish:disabled { opacity: 0.6; cursor: not-allowed; }
 
     /* ===== MENU SECTION ===== */
     .search-wrap { max-width: 900px; margin: 14px auto 0; padding: 0 16px; }
-    .search-input {
-      width: 100%; padding: 11px 16px; border-radius: 14px; border: 1px solid var(--border);
-      background: #fff; font-size: 0.88rem; outline: none;
-    }
-    .main-cat-bar {
-      display: flex; gap: 10px; overflow-x: auto; padding: 14px 16px 6px;
-      scrollbar-width: none; max-width: 900px; margin: 0 auto;
-    }
+    .search-input { width: 100%; padding: 11px 16px; border-radius: 14px; border: 1px solid var(--border); background: #fff; font-size: 0.88rem; outline: none; }
+    .main-cat-bar { display: flex; gap: 10px; overflow-x: auto; padding: 14px 16px 6px; scrollbar-width: none; max-width: 900px; margin: 0 auto; }
     .main-cat-bar::-webkit-scrollbar { display: none; }
-    .main-cat-btn {
-      flex: 0 0 auto; display: flex; align-items: center; gap: 6px;
-      border: 1.5px solid var(--border); background: var(--cream-card); color: var(--espresso);
-      padding: 9px 15px; border-radius: 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-    }
+    .main-cat-btn { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; border: 1.5px solid var(--border); background: var(--cream-card); color: var(--espresso); padding: 9px 15px; border-radius: 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
     .main-cat-btn.active { background: var(--espresso); color: #fff; border-color: var(--espresso); }
-    .cat-nav {
-      display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 10px;
-      scrollbar-width: none; position: sticky; top: 0;
-      background: rgba(251, 247, 242, 0.94); backdrop-filter: blur(8px);
-      z-index: 50; max-width: 900px; margin: 0 auto;
-    }
+    .cat-nav { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 10px; scrollbar-width: none; position: sticky; top: 0; background: rgba(251, 247, 242, 0.94); backdrop-filter: blur(8px); z-index: 50; max-width: 900px; margin: 0 auto; }
     .cat-nav::-webkit-scrollbar { display: none; }
-    .cat-btn {
-      flex: 0 0 auto; border: 1px solid var(--border); background: var(--cream-card);
-      color: var(--coffee-dark); padding: 7px 14px; border-radius: 999px; font-size: 0.79rem;
-      font-weight: 600; cursor: pointer;
-    }
+    .cat-btn { flex: 0 0 auto; border: 1px solid var(--border); background: var(--cream-card); color: var(--coffee-dark); padding: 7px 14px; border-radius: 999px; font-size: 0.79rem; font-weight: 600; cursor: pointer; }
     .cat-btn.active { background: var(--caramel); color: #fff; border-color: var(--caramel); }
-
     .container { max-width: 900px; margin: 0 auto; padding: 6px 16px 24px; }
-    .section-title {
-      font-family: 'Playfair Display', serif; font-size: 1.28rem; color: var(--espresso);
-      margin: 22px 0 12px; display: flex; align-items: center; gap: 10px;
-    }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.28rem; color: var(--espresso); margin: 22px 0 12px; display: flex; align-items: center; gap: 10px; }
     .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-    .card {
-      background: var(--cream-card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
-    }
+    .card { background: var(--cream-card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .card h3 { font-size: 1rem; font-weight: 700; color: var(--espresso); }
-    .price-badge {
-      background: var(--cream-soft); color: var(--coffee-dark); font-weight: 700;
-      font-size: 0.85rem; padding: 4px 10px; border-radius: 10px; white-space: nowrap;
-    }
+    .price-badge { background: var(--cream-soft); color: var(--coffee-dark); font-weight: 700; font-size: 0.85rem; padding: 4px 10px; border-radius: 10px; white-space: nowrap; }
     .card-desc { font-size: 0.8rem; color: var(--text-muted); margin: 6px 0 12px; line-height: 1.45; }
-    .variant-select {
-      width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--cream-bg); font-size: 0.83rem; margin-bottom: 10px;
-    }
+    .variant-select { width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--cream-bg); font-size: 0.83rem; margin-bottom: 10px; }
     .temp-group { display: flex; gap: 8px; margin-bottom: 10px; }
-    .temp-btn {
-      flex: 1; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border);
-      background: #fff; color: var(--coffee-dark); font-size: 0.82rem; font-weight: 600; cursor: pointer;
-    }
+    .temp-btn { flex: 1; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--coffee-dark); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
     .temp-btn.selected { background: var(--caramel); color: #fff; border-color: var(--caramel); }
-    .cold-only-badge {
-      display: inline-block; font-size: 0.75rem; color: #2B6CB0; background: #EBF8FF;
-      padding: 3px 9px; border-radius: 8px; margin-bottom: 10px; font-weight: 600;
-    }
-    .add-btn {
-      width: 100%; background: var(--coffee-dark); color: #fff; border: none;
-      padding: 11px; border-radius: 12px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
-    }
+    .cold-only-badge { display: inline-block; font-size: 0.75rem; color: #2B6CB0; background: #EBF8FF; padding: 3px 9px; border-radius: 8px; margin-bottom: 10px; font-weight: 600; }
+    .add-btn { width: 100%; background: var(--coffee-dark); color: #fff; border: none; padding: 11px; border-radius: 12px; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
     .empty-msg { text-align: center; color: var(--text-muted); padding: 40px 16px; font-size: 0.92rem; }
 
     /* ===== FLOATING CART BAR ===== */
-    .cart-bar {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 32px); max-width: 560px; background: var(--espresso); color: #fff;
-      padding: 14px 18px; border-radius: 16px; display: none; align-items: center;
-      justify-content: space-between; box-shadow: 0 12px 28px rgba(59, 35, 20, 0.35);
-      cursor: pointer; z-index: 100;
-    }
+    .cart-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 560px; background: var(--espresso); color: #fff; padding: 14px 18px; border-radius: 16px; display: none; align-items: center; justify-content: space-between; box-shadow: 0 12px 28px rgba(59, 35, 20, 0.35); cursor: pointer; z-index: 100; }
     .cart-bar.show { display: flex; }
-    .cart-count {
-      background: var(--caramel); color: var(--espresso); font-weight: 700;
-      padding: 3px 9px; border-radius: 999px; font-size: 0.82rem; margin-right: 8px;
-    }
+    .cart-count { background: var(--caramel); color: var(--espresso); font-weight: 700; padding: 3px 9px; border-radius: 999px; font-size: 0.82rem; margin-right: 8px; }
 
     /* ===== MODAL CHECKOUT ===== */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(36, 20, 10, 0.65); display: none;
-      align-items: flex-end; justify-content: center; z-index: 200; padding: 16px;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(36, 20, 10, 0.65); display: none; align-items: flex-end; justify-content: center; z-index: 200; padding: 16px; }
     .modal-overlay.open { display: flex; }
-    .modal {
-      background: var(--cream-bg); width: 100%; max-width: 520px; max-height: 90vh;
-      overflow-y: auto; border-radius: 24px; padding: 22px;
-    }
+    .modal { background: var(--cream-bg); width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; border-radius: 24px; padding: 22px; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-header h2 { font-family: 'Playfair Display', serif; color: var(--espresso); font-size: 1.3rem; }
-    .close-btn {
-      background: var(--cream-soft); border: none; width: 32px; height: 32px;
-      border-radius: 50%; font-size: 1.1rem; cursor: pointer; color: var(--espresso);
-    }
-    .cart-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem;
-    }
+    .close-btn { background: var(--cream-soft); border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; color: var(--espresso); }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
     .qty-controls { display: flex; align-items: center; gap: 8px; }
-    .qty-btn {
-      width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border);
-      background: #fff; font-weight: 700; cursor: pointer;
-    }
+    .qty-btn { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; }
     .total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem; margin: 14px 0; color: var(--espresso); }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: var(--coffee-dark); }
-    .form-group input, .form-group textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: #fff; font-size: 0.9rem; font-family: inherit;
-    }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-size: 0.9rem; font-family: inherit; }
     .form-group textarea { resize: vertical; min-height: 60px; }
-    .qr-box {
-      background: #fff; border: 1.5px dashed var(--caramel); border-radius: 16px;
-      padding: 14px; text-align: center; margin: 14px 0;
-    }
+    .qr-box { background: #fff; border: 1.5px dashed var(--caramel); border-radius: 16px; padding: 14px; text-align: center; margin: 14px 0; }
     .qr-box img { max-width: 210px; width: 100%; border-radius: 12px; margin: 8px 0; }
-    .submit-btn {
-      width: 100%; background: var(--espresso); color: #fff; border: none;
-      padding: 14px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
-      cursor: pointer; margin-top: 8px;
-    }
+    .submit-btn { width: 100%; background: var(--espresso); color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 8px; }
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .success-box { text-align: center; padding: 20px 10px; }
     .success-box h3 { color: var(--success); margin-bottom: 8px; }
@@ -523,11 +423,11 @@
     <h2 class="home-welcome">Selamat Datang!</h2>
     <p class="home-sub">Nak terus pilih dari menu sedia ada, atau nak main & bancuh minuman ikut citarasa sendiri?</p>
     <div class="home-grid">
-      <div class="home-card featured" onclick="showView('builder')">
+      <div class="home-card featured" onclick="openBuilder()">
         <div class="home-icon">🧪</div>
         <div>
           <h3>Customize Order</h3>
-          <p>Pilih suhu, tuang flavour, pilih base Latte / Chocolate / Matcha & tambah add-on sendiri.</p>
+          <p>Lalui 4 level interaktif: pilih suhu, tuang sirap, pilih base & tambah add-on sendiri.</p>
           <span class="home-badge">3D Brew Lab</span>
         </div>
       </div>
@@ -541,9 +441,17 @@
     </div>
   </section>
 
-  <!-- 2. CUSTOMIZE ORDER (3D INTERACTIVE) -->
+  <!-- 2. CUSTOMIZE ORDER (4-LEVEL WIZARD — NO SCROLL!) -->
   <section id="builderView" class="builder-wrap hidden">
+    <div class="wizard-progress">
+      <div class="prog-dot" id="dot1"></div>
+      <div class="prog-dot" id="dot2"></div>
+      <div class="prog-dot" id="dot3"></div>
+      <div class="prog-dot" id="dot4"></div>
+    </div>
+
     <div class="stage-box">
+      <div class="level-tag" id="levelTag">Level 1 / 4</div>
       <div class="live-price-tag" id="builderPrice">RM 0.00</div>
       <div class="cup-stage" id="cupStage">
         <div class="cup-3d-wrap" id="cup3d">
@@ -569,35 +477,10 @@
         </div>
         <div class="table-shadow"></div>
       </div>
-      <div class="cup-caption" id="cupCaption">Gerakkan jari/mouse pada cawan! Langkah 1: Pilih Cold atau Hot.</div>
     </div>
 
-    <div class="step-card">
-      <div class="step-title">1. Pilih Suhu</div>
-      <div class="chip-grid">
-        <button type="button" class="chip-btn selected" id="btnCold" onclick="setBuilderTemp('Cold')">🧊 Cold<small>Cawan Sejuk 3D</small></button>
-        <button type="button" class="chip-btn" id="btnHot" onclick="setBuilderTemp('Hot')">🔥 Hot<small>Cawan Panas 3D</small></button>
-      </div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-title">2. Pilih Flavour (Pump)</div>
-      <div class="chip-grid" id="flavourGrid"></div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-title">3. Pilih Air Asas</div>
-      <div class="chip-grid" id="baseGrid"></div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-title">4. Add-On (Pilihan)</div>
-      <div id="addonList"></div>
-    </div>
-
-    <button type="button" class="submit-btn" id="builderAddBtn" onclick="submitCustomDrink()">
-      ✨ Masukkan ke Troli
-    </button>
+    <!-- PANEL WIZARD BERUBAH MENGIKUT LEVEL -->
+    <div id="wizardContainer"></div>
   </section>
 
   <!-- 3. MENU VIEW -->
@@ -698,10 +581,10 @@
     ];
 
     let customState = { temp: "Cold", flavour: FLAVOURS[0], base: null, addons: [] };
+    let currentLevel = 1;
 
     window.addEventListener("load", () => {
-      setTimeout(() => { document.getElementById("intro-curtain").classList.add("lift-up"); }, 1900);
-      renderBuilderOptions();
+      setTimeout(() => { document.getElementById("intro-curtain").classList.add("lift-up"); }, 1800);
       loadMenuFromSheet();
     });
 
@@ -721,43 +604,97 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderBuilderOptions() {
-      document.getElementById("flavourGrid").innerHTML = FLAVOURS.map(f => `
-        <button type="button" class="chip-btn ${customState.flavour.id === f.id ? 'selected' : ''}" onclick="selectFlavour('${f.id}')">
-          ${f.name}<small>${f.price > 0 ? '+RM ' + f.price.toFixed(2) : 'Percuma'}</small>
-        </button>
-      `).join("");
+    function openBuilder() {
+      // Reset cawan kosong setiap kali masuk Brew Lab
+      customState = { temp: "Cold", flavour: FLAVOURS[0], base: null, addons: [] };
+      document.getElementById("liquidSyrup").style.height = "0%";
+      document.getElementById("liquidBase").style.height = "0%";
+      document.getElementById("liquidBase").classList.remove("filled");
+      document.getElementById("steamWrap").classList.remove("active");
+      ["ice1", "ice2", "ice3"].forEach(id => document.getElementById(id).classList.remove("drop"));
+      applyCupVisual("Cold");
+      showView("builder");
+      goToLevel(1);
+    }
 
-      document.getElementById("baseGrid").innerHTML = BASES.map(b => `
-        <button type="button" class="chip-btn ${customState.base && customState.base.id === b.id ? 'selected' : ''}" onclick="selectBase('${b.id}')">
-          ${b.name}<small>RM ${b.price.toFixed(2)}</small>
-        </button>
-      `).join("");
-
-      document.getElementById("addonList").innerHTML = ADDONS.map(a => {
-        const active = customState.addons.includes(a.id);
-        return `
-          <div class="addon-row ${active ? 'selected' : ''}" onclick="toggleAddon('${a.id}')">
-            <strong>${active ? '✅ ' : '➕ '}${a.name}</strong>
-            <span>+RM ${a.price.toFixed(2)}</span>
-          </div>
-        `;
-      }).join("");
+    function goToLevel(lvl) {
+      currentLevel = lvl;
+      document.getElementById("levelTag").innerText = `Level ${lvl} / 4`;
+      for (let i = 1; i <= 4; i++) {
+        const d = document.getElementById(`dot${i}`);
+        d.className = "prog-dot" + (i < lvl ? " done" : (i === lvl ? " active" : ""));
+      }
       updateBuilderPrice();
+
+      const box = document.getElementById("wizardContainer");
+      if (lvl === 1) {
+        box.innerHTML = `
+          <div class="wizard-panel">
+            <h3 class="wizard-heading">Pick Your Vibe ✨</h3>
+            <p class="wizard-sub">Nak sejuk menyegarkan atau panas menenangkan?</p>
+            <div class="chip-grid">
+              <button type="button" class="chip-btn" onclick="pickLevel1('Cold')">🧊 Cold<small>Cawan Kaca 3D</small></button>
+              <button type="button" class="chip-btn" onclick="pickLevel1('Hot')">🔥 Hot<small>Paper Cup 3D</small></button>
+            </div>
+          </div>`;
+      } else if (lvl === 2) {
+        box.innerHTML = `
+          <div class="wizard-panel">
+            <h3 class="wizard-heading">Choose Your Flavour 🍯</h3>
+            <p class="wizard-sub">Sentuh sirap kegemaran untuk tuang ke dalam cawan!</p>
+            <div class="chip-grid">
+              ${FLAVOURS.map(f => `
+                <button type="button" class="chip-btn ${customState.flavour.id === f.id ? 'selected' : ''}" onclick="pickLevel2('${f.id}')">
+                  ${f.name}<small>${f.price > 0 ? '+RM ' + f.price.toFixed(2) : 'Tanpa sirap'}</small>
+                </button>
+              `).join("")}
+            </div>
+            <div class="wizard-nav">
+              <button type="button" class="btn-back" onclick="goToLevel(1)">← Kembali</button>
+            </div>
+          </div>`;
+      } else if (lvl === 3) {
+        box.innerHTML = `
+          <div class="wizard-panel">
+            <h3 class="wizard-heading">Pour Your Base ☕</h3>
+            <p class="wizard-sub">Pilih bancuhan utama untuk memenuhi cawan anda.</p>
+            <div class="chip-grid">
+              ${BASES.map(b => `
+                <button type="button" class="chip-btn ${customState.base && customState.base.id === b.id ? 'selected' : ''}" onclick="pickLevel3('${b.id}')">
+                  ${b.name}<small>RM ${b.price.toFixed(2)}</small>
+                </button>
+              `).join("")}
+            </div>
+            <div class="wizard-nav">
+              <button type="button" class="btn-back" onclick="goToLevel(2)">← Kembali</button>
+            </div>
+          </div>`;
+      } else if (lvl === 4) {
+        box.innerHTML = `
+          <div class="wizard-panel">
+            <h3 class="wizard-heading">Level Up Your Cup ⚡</h3>
+            <p class="wizard-sub">Tambah extra boost atau terus siapkan minuman!</p>
+            <div>
+              ${ADDONS.map(a => {
+                const active = customState.addons.includes(a.id);
+                return `
+                  <div class="addon-row ${active ? 'selected' : ''}" onclick="toggleAddon('${a.id}')">
+                    <strong>${active ? '✅ ' : '➕ '}${a.name}</strong>
+                    <span>+RM ${a.price.toFixed(2)}</span>
+                  </div>`;
+              }).join("")}
+            </div>
+            <div class="wizard-nav">
+              <button type="button" class="btn-back" onclick="goToLevel(3)">← Kembali</button>
+              <button type="button" class="btn-finish" id="builderAddBtn" onclick="submitCustomDrink()">
+                ${customState.temp === 'Cold' ? '🧊 Jatuhkan Ais & Order' : '🔥 Siapkan & Order'}
+              </button>
+            </div>
+          </div>`;
+      }
     }
 
-    function triggerPour(color, duration = 700) {
-      const stream = document.getElementById("pourStream");
-      stream.style.backgroundColor = color;
-      stream.classList.add("pouring");
-      setTimeout(() => stream.classList.remove("pouring"), duration);
-    }
-
-    function setBuilderTemp(temp) {
-      customState.temp = temp;
-      document.getElementById("btnCold").classList.toggle("selected", temp === "Cold");
-      document.getElementById("btnHot").classList.toggle("selected", temp === "Hot");
-
+    function applyCupVisual(temp) {
       const cupBody = document.getElementById("cupBody");
       const straw = document.getElementById("coldStraw");
       const rim = document.getElementById("coldRim");
@@ -767,60 +704,65 @@
 
       if (temp === "Cold") {
         cupBody.className = "cup-cold";
-        straw.classList.remove("hidden");
-        rim.classList.remove("hidden");
-        lid.classList.add("hidden");
-        sleeve.classList.add("hidden");
+        straw.classList.remove("hidden"); rim.classList.remove("hidden");
+        lid.classList.add("hidden"); sleeve.classList.add("hidden");
         steam.classList.remove("active");
-        document.getElementById("cupCaption").innerText = "Cawan Sejuk 3D dipilih! Sekarang pilih Flavour.";
       } else {
         cupBody.className = "cup-hot";
-        straw.classList.add("hidden");
-        rim.classList.add("hidden");
-        lid.classList.remove("hidden");
-        sleeve.classList.remove("hidden");
-        document.getElementById("cupCaption").innerText = "Cawan Panas 3D dipilih! Sekarang pilih Flavour.";
+        straw.classList.add("hidden"); rim.classList.add("hidden");
+        lid.classList.remove("hidden"); sleeve.classList.remove("hidden");
       }
     }
 
-    function selectFlavour(id) {
+    function triggerPour(color, duration = 700) {
+      const stream = document.getElementById("pourStream");
+      stream.style.backgroundColor = color;
+      stream.classList.add("pouring");
+      setTimeout(() => stream.classList.remove("pouring"), duration);
+    }
+
+    function pickLevel1(temp) {
+      customState.temp = temp;
+      applyCupVisual(temp);
+      setTimeout(() => goToLevel(2), 260);
+    }
+
+    function pickLevel2(id) {
       const f = FLAVOURS.find(x => x.id === id);
       customState.flavour = f;
       const syrupEl = document.getElementById("liquidSyrup");
+      updateBuilderPrice();
 
       if (f.id === "none") {
         syrupEl.style.height = "0%";
-        document.getElementById("cupCaption").innerText = "Tanpa flavour. Pilih Air Asas seterusnya!";
+        setTimeout(() => goToLevel(3), 250);
       } else {
         triggerPour(f.color, 650);
         syrupEl.style.background = f.grad;
-        setTimeout(() => { syrupEl.style.height = "20%"; }, 150);
-        document.getElementById("cupCaption").innerText = `Sirap ${f.name} dituang! Sekarang pilih Air Asas.`;
+        setTimeout(() => { syrupEl.style.height = "22%"; }, 140);
+        setTimeout(() => goToLevel(3), 780);
       }
-      renderBuilderOptions();
     }
 
-    function selectBase(id) {
+    function pickLevel3(id) {
       const b = BASES.find(x => x.id === id);
       customState.base = b;
       const baseEl = document.getElementById("liquidBase");
+      updateBuilderPrice();
+
       triggerPour(b.color, 850);
       baseEl.style.background = b.grad;
       setTimeout(() => {
         baseEl.style.height = "80%";
         baseEl.classList.add("filled");
-      }, 180);
-      document.getElementById("cupCaption").innerText = `${b.name} masuk! Tambah add-on atau terus masuk troli.`;
-      renderBuilderOptions();
+      }, 150);
+      setTimeout(() => goToLevel(4), 950);
     }
 
     function toggleAddon(id) {
-      if (customState.addons.includes(id)) {
-        customState.addons = customState.addons.filter(x => x !== id);
-      } else {
-        customState.addons.push(id);
-      }
-      renderBuilderOptions();
+      if (customState.addons.includes(id)) customState.addons = customState.addons.filter(x => x !== id);
+      else customState.addons.push(id);
+      goToLevel(4);
     }
 
     function calcBuilderTotal() {
@@ -839,24 +781,17 @@
     }
 
     function submitCustomDrink() {
-      if (!customState.base) {
-        alert("Sila pilih Air Asas (Latte / Chocolate / Matcha) terlebih dahulu!");
-        return;
-      }
       const btn = document.getElementById("builderAddBtn");
       btn.disabled = true;
+      btn.innerText = customState.temp === "Cold" ? "Splash! 🧊" : "Membancuh... 🔥";
 
       if (customState.temp === "Cold") {
         ["ice1", "ice2", "ice3"].forEach(id => {
           const el = document.getElementById(id);
-          el.classList.remove("drop");
-          void el.offsetWidth;
-          el.classList.add("drop");
+          el.classList.remove("drop"); void el.offsetWidth; el.classList.add("drop");
         });
-        document.getElementById("cupCaption").innerText = "🧊 Splash! Ais dimasukkan...";
       } else {
         document.getElementById("steamWrap").classList.add("active");
-        document.getElementById("cupCaption").innerText = "🔥 Sedang dibancuh panas...";
       }
 
       setTimeout(() => {
@@ -876,28 +811,32 @@
 
         updateCartBar();
         showToast(`✅ ${nama} ditambah ke troli!`);
-        btn.disabled = false;
+
+        // Papar skrin ringkas siap
+        document.getElementById("wizardContainer").innerHTML = `
+          <div class="wizard-panel" style="text-align:center;">
+            <h3 class="wizard-heading">Siap! 🎉</h3>
+            <p class="wizard-sub"><strong>${nama}</strong> (${detail}) dah masuk troli.</p>
+            <div class="chip-grid">
+              <button type="button" class="chip-btn" onclick="openBuilder()">🔄 Buat Lagi</button>
+              <button type="button" class="chip-btn selected" onclick="openCheckout()">🛒 Terus Bayar</button>
+            </div>
+          </div>`;
       }, 950);
     }
 
-    // ===== EFEK 3D TILT (SENTUH / MOUSE) =====
+    // ===== EFEK 3D TILT =====
     const stageEl = document.getElementById("cupStage");
     const cup3d = document.getElementById("cup3d");
-
     function updateTilt(clientX, clientY) {
       const rect = stageEl.getBoundingClientRect();
       const x = (clientX - rect.left) / rect.width - 0.5;
       const y = (clientY - rect.top) / rect.height - 0.5;
-      const rotY = x * 32;
-      const rotX = -y * 22;
-      cup3d.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+      cup3d.style.transform = `rotateY(${x * 32}deg) rotateX(${-y * 22}deg)`;
     }
-
     stageEl.addEventListener("mousemove", e => updateTilt(e.clientX, e.clientY));
     stageEl.addEventListener("mouseleave", () => { cup3d.style.transform = "rotateY(0deg) rotateX(0deg)"; });
-    stageEl.addEventListener("touchmove", e => {
-      if (e.touches[0]) updateTilt(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
+    stageEl.addEventListener("touchmove", e => { if (e.touches[0]) updateTilt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
     stageEl.addEventListener("touchend", () => { cup3d.style.transform = "rotateY(0deg) rotateX(0deg)"; });
 
     // ===== MENU DINAMIK =====
@@ -924,9 +863,7 @@
           Suhu: String(item.Suhu || "Tiada").trim(),
           Pilihan: item.Pilihan ? String(item.Pilihan).split(",").map(s => s.trim()).filter(Boolean) : []
         }));
-        renderMainCats();
-        renderSubCats();
-        renderMenu();
+        renderMainCats(); renderSubCats(); renderMenu();
       } catch (e) {
         document.getElementById("menuContainer").innerHTML = `<div class="empty-msg">Gagal memuatkan menu dari Google Sheets.</div>`;
       }
@@ -941,7 +878,6 @@
         </button>`
       ).join("");
     }
-
     function setMainCat(cat) { activeMainCat = cat; activeSubCat = "Semua"; renderMainCats(); renderSubCats(); renderMenu(); }
 
     function renderSubCats() {
@@ -951,7 +887,6 @@
         `<button class="cat-btn ${s === activeSubCat ? 'active' : ''}" onclick="setSubCat('${s.replace(/'/g, "\\'")}')">${s}</button>`
       ).join("");
     }
-
     function setSubCat(sub) { activeSubCat = sub; renderSubCats(); renderMenu(); }
 
     function pickTemp(idx, temp) {
@@ -1002,8 +937,7 @@
                 <p class="card-desc">${item.Deskripsi}</p>
               </div>
               <div>${selectHtml}${tempHtml}<button class="add-btn" onclick="addToCart(${idx})">+ Tambah</button></div>
-            </div>
-          `;
+            </div>`;
         }).join("");
         return `<h2 class="section-title">${sub}</h2><div class="menu-grid">${cardsHtml}</div>`;
       }).join("");
@@ -1063,8 +997,7 @@
             <span>${item.qty}</span>
             <button class="qty-btn" type="button" onclick="changeQty(${idx}, 1)">+</button>
           </div>
-        </div>
-      `).join("");
+        </div>`).join("");
       document.getElementById("modalTotal").innerText = `RM ${total.toFixed(2)}`;
     }
 
@@ -1111,8 +1044,7 @@
               Kami sedang menyediakan pesanan anda. Notifikasi email akan dihantar sebaik sahaja pesanan anda siap!
             </p>
             <button class="submit-btn" onclick="location.reload()">Buat Pesanan Lain</button>
-          </div>
-        `;
+          </div>`;
         cart = []; updateCartBar();
       } catch (err) {
         alert("Gagal menghantar pesanan. Sila cuba lagi.");
