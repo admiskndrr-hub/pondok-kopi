@@ -31,7 +31,6 @@
       padding-bottom: 110px;
       overflow-x: hidden;
     }
-
     .hidden { display: none !important; }
 
     /* ===== INTRO CURTAIN REVEAL ===== */
@@ -51,679 +50,432 @@
     }
     #intro-curtain.lift-up { transform: translateY(-100%); }
     .intro-logo {
-      width: 110px;
-      height: 110px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid var(--caramel);
-      margin-bottom: 18px;
-      opacity: 0;
-      transform: translateY(18px) scale(0.92);
-      animation: fadeUp 0.8s ease forwards 0.2s;
-      background-color: var(--cream-soft);
+      width: 110px; height: 110px; object-fit: cover; border-radius: 50%;
+      border: 2px solid var(--caramel); margin-bottom: 18px;
+      opacity: 0; transform: translateY(18px) scale(0.92);
+      animation: fadeUp 0.8s ease forwards 0.2s; background: var(--cream-soft);
     }
     .intro-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.3rem;
-      letter-spacing: 3px;
-      color: #FFF8F0;
-      opacity: 0;
-      transform: translateY(14px);
+      font-family: 'Playfair Display', serif; font-size: 2.3rem; letter-spacing: 3px;
+      color: #FFF8F0; opacity: 0; transform: translateY(14px);
       animation: fadeUp 0.8s ease forwards 0.45s;
     }
     .intro-tagline {
-      font-size: 0.95rem;
-      font-style: italic;
-      color: var(--caramel);
-      margin-top: 8px;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: fadeUp 0.8s ease forwards 0.7s;
+      font-size: 0.95rem; font-style: italic; color: var(--caramel); margin-top: 8px;
+      opacity: 0; transform: translateY(10px); animation: fadeUp 0.8s ease forwards 0.7s;
     }
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0) scale(1); } }
 
-    /* ===== TOAST NOTIFICATION ===== */
+    /* ===== TOAST ===== */
     #toast {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-80px);
-      background: var(--espresso);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
-      z-index: 600;
-      opacity: 0;
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-      white-space: nowrap;
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-80px);
+      background: var(--espresso); color: #fff; padding: 10px 20px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      z-index: 600; opacity: 0; transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none; white-space: nowrap;
     }
     #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
     /* ===== HEADER ===== */
     header {
       background: linear-gradient(180deg, var(--espresso) 0%, var(--coffee-dark) 100%);
-      color: var(--cream-bg);
-      padding: 24px 20px 28px;
-      text-align: center;
-      border-bottom-left-radius: 28px;
-      border-bottom-right-radius: 28px;
-      box-shadow: var(--shadow);
-      position: relative;
+      color: var(--cream-bg); padding: 24px 20px 28px; text-align: center;
+      border-bottom-left-radius: 28px; border-bottom-right-radius: 28px;
+      box-shadow: var(--shadow); position: relative;
     }
     .back-home-btn {
-      position: absolute;
-      left: 16px;
-      top: 20px;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(198,139,89,0.5);
-      color: #FFF3E4;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
+      position: absolute; left: 16px; top: 20px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(198,139,89,0.5);
+      color: #FFF3E4; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 600; cursor: pointer;
     }
     .brand-logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--caramel);
-      background: var(--cream-soft);
-      margin-bottom: 8px;
+      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--caramel); background: var(--cream-soft); margin-bottom: 8px;
     }
     header h1 { font-family: 'Playfair Display', serif; font-size: 1.75rem; letter-spacing: 2px; }
     header p { font-size: 0.85rem; color: var(--caramel); font-style: italic; margin-top: 3px; }
 
     /* ===== HOME SCREEN ===== */
-    .home-wrap {
-      max-width: 560px;
-      margin: 28px auto;
-      padding: 0 18px;
-      text-align: center;
-    }
-    .home-welcome {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.45rem;
-      color: var(--espresso);
-      margin-bottom: 6px;
-    }
-    .home-sub {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      line-height: 1.5;
-    }
-    .home-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
+    .home-wrap { max-width: 560px; margin: 28px auto; padding: 0 18px; text-align: center; }
+    .home-welcome { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--espresso); margin-bottom: 6px; }
+    .home-sub { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5; }
+    .home-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     .home-card {
-      background: var(--cream-card);
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 20px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      background: var(--cream-card); border: 1.5px solid var(--border); border-radius: 22px;
+      padding: 24px 20px; box-shadow: var(--shadow); cursor: pointer; text-align: left;
+      display: flex; align-items: center; gap: 18px; transition: transform 0.18s ease, border-color 0.18s ease;
     }
     .home-card:hover { transform: translateY(-3px); border-color: var(--caramel); }
     .home-card.featured {
       background: linear-gradient(135deg, #3B2314 0%, #6B3E22 100%);
-      color: #FFF8F0;
-      border-color: var(--caramel);
+      color: #FFF8F0; border-color: var(--caramel);
     }
     .home-icon {
-      font-size: 2.3rem;
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
-      background: var(--cream-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      font-size: 2.3rem; width: 62px; height: 62px; border-radius: 18px;
+      background: var(--cream-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .home-card.featured .home-icon { background: rgba(255,255,255,0.14); }
     .home-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 4px; }
     .home-card p { font-size: 0.8rem; opacity: 0.85; line-height: 1.4; }
     .home-badge {
-      display: inline-block;
-      margin-top: 8px;
-      background: var(--caramel);
-      color: var(--espresso);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      display: inline-block; margin-top: 8px; background: var(--caramel); color: var(--espresso);
+      font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.5px;
     }
 
-    /* ===== CUSTOMIZE DRINK BUILDER (GAME) ===== */
-    .builder-wrap {
-      max-width: 560px;
-      margin: 18px auto 0;
-      padding: 0 16px;
-    }
+    /* ===== REALISTIC STUDIO STAGE (BUILDER) ===== */
+    .builder-wrap { max-width: 560px; margin: 18px auto 0; padding: 0 16px; }
     .stage-box {
-      background: linear-gradient(180deg, #F3E9DD 0%, #E7D5C2 100%);
-      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 35%, #FFFDF9 0%, #EDE0D2 58%, #D8C3AE 100%);
+      border: 1px solid #DFCEBE;
       border-radius: 26px;
-      padding: 26px 16px 20px;
+      padding: 28px 16px 22px;
       text-align: center;
       position: relative;
-      box-shadow: var(--shadow);
+      box-shadow: 0 14px 34px rgba(59, 35, 20, 0.14), inset 0 2px 10px rgba(255,255,255,0.8);
       margin-bottom: 18px;
       overflow: hidden;
     }
     .live-price-tag {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: var(--espresso);
-      color: #FFF8F0;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
+      position: absolute; top: 14px; right: 14px; background: var(--espresso); color: #FFF8F0;
+      padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(59,35,20,0.22); z-index: 20;
     }
     .cup-stage {
-      height: 220px;
+      height: 235px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       position: relative;
+      padding-bottom: 10px;
     }
-
-    /* Aliran Tuang Sirap & Air */
-    .pour-stream {
+    /* Bayang Meja Realistik */
+    .table-shadow {
       position: absolute;
-      top: 0;
+      bottom: 2px;
       left: 50%;
       transform: translateX(-50%);
-      width: 12px;
-      height: 0;
-      border-radius: 0 0 8px 8px;
-      z-index: 5;
-      opacity: 0;
-      transition: height 0.25s ease, opacity 0.2s ease;
-    }
-    .pour-stream.pouring {
-      height: 175px;
-      opacity: 1;
+      width: 126px;
+      height: 18px;
+      background: radial-gradient(ellipse at center, rgba(43,26,16,0.34) 0%, rgba(43,26,16,0) 72%);
+      border-radius: 50%;
+      z-index: 1;
     }
 
-    /* Kiub Ais Jatuh (Cold) */
+    /* Aliran Tuang Realistik */
+    .pour-stream {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 11px; height: 0; border-radius: 0 0 10px 10px;
+      z-index: 6; opacity: 0;
+      box-shadow: inset -2px 0 3px rgba(0,0,0,0.18), inset 2px 0 3px rgba(255,255,255,0.45);
+      transition: height 0.28s ease, opacity 0.2s ease;
+    }
+    .pour-stream.pouring { height: 190px; opacity: 1; }
+
+    /* Ais 3D Realistik */
     .ice-cube {
       position: absolute;
-      width: 28px;
-      height: 28px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
-      border-radius: 6px;
-      top: -40px;
-      z-index: 4;
+      width: 30px; height: 28px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(220,238,248,0.48) 55%, rgba(255,255,255,0.68) 100%);
+      border: 1px solid rgba(255,255,255,0.92);
+      border-radius: 7px;
+      box-shadow: inset 2px 2px 5px rgba(255,255,255,0.9), inset -2px -2px 5px rgba(130,170,195,0.35), 0 4px 10px rgba(0,0,0,0.12);
+      top: -45px;
+      z-index: 5;
       opacity: 0;
+      backdrop-filter: blur(2px);
     }
     @keyframes iceDrop {
       0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      70% { transform: translateY(115px) rotate(25deg); opacity: 1; }
-      85% { transform: translateY(105px) rotate(18deg); opacity: 1; }
-      100% { transform: translateY(115px) rotate(22deg); opacity: 0.9; }
+      68% { transform: translateY(138px) rotate(26deg); opacity: 1; }
+      84% { transform: translateY(124px) rotate(16deg); opacity: 1; }
+      100% { transform: translateY(134px) rotate(22deg); opacity: 0.92; }
     }
-    .ice-cube.drop { animation: iceDrop 0.85s cubic-bezier(0.34, 1.3, 0.64, 1) forwards; }
+    .ice-cube.drop { animation: iceDrop 0.9s cubic-bezier(0.34, 1.32, 0.64, 1) forwards; }
 
-    /* Wap Panas (Hot) */
+    /* Wap Panas Halus */
     .steam-wrap {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 14px;
-      opacity: 0;
-      pointer-events: none;
+      position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 14px; opacity: 0; pointer-events: none; z-index: 8;
     }
     .steam-wrap.active { opacity: 1; }
     .steam {
-      width: 6px;
-      height: 36px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.75);
-      filter: blur(2px);
-      animation: steamRise 1.6s ease-in-out infinite;
+      width: 10px; height: 42px; border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 55%, rgba(255,255,255,0) 100%);
+      filter: blur(4px);
+      animation: steamRise 1.8s ease-in-out infinite;
     }
-    .steam:nth-child(2) { animation-delay: 0.35s; height: 46px; }
-    .steam:nth-child(3) { animation-delay: 0.7s; }
+    .steam:nth-child(2) { animation-delay: 0.45s; height: 52px; }
+    .steam:nth-child(3) { animation-delay: 0.9s; }
     @keyframes steamRise {
       0% { transform: translateY(18px) scaleX(0.9); opacity: 0; }
       50% { opacity: 0.85; }
-      100% { transform: translateY(-28px) scaleX(1.3); opacity: 0; }
+      100% { transform: translateY(-28px) scaleX(1.35); opacity: 0; }
     }
 
-    /* Bentuk Cawan COLD */
+    /* ===== CAWAN COLD (GLASSMORPHISM 3D) ===== */
     .cup-cold {
       position: relative;
-      width: 122px;
-      height: 162px;
-      border: 3px solid rgba(255,255,255,0.92);
+      width: 128px;
+      height: 172px;
+      border: 2px solid rgba(255,255,255,0.88);
       border-top: none;
-      border-radius: 0 0 22px 22px;
-      background: rgba(255,255,255,0.38);
-      backdrop-filter: blur(4px);
+      border-radius: 6px 6px 26px 26px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.12) 22%, rgba(255,255,255,0.06) 72%, rgba(255,255,255,0.4) 100%);
+      backdrop-filter: blur(5px);
       overflow: hidden;
-      z-index: 2;
-      box-shadow: inset 0 -10px 18px rgba(59,35,20,0.08);
+      z-index: 3;
+      box-shadow:
+        inset 0 -14px 20px rgba(255,255,255,0.65),
+        inset 8px 0 14px rgba(255,255,255,0.45),
+        inset -8px 0 14px rgba(59,35,20,0.08),
+        0 14px 24px rgba(59,35,20,0.15);
+    }
+    /* Pantulan cahaya kaca */
+    .cup-cold::before {
+      content: "";
+      position: absolute;
+      top: 10px; left: 12px; width: 12px; bottom: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.18) 100%);
+      border-radius: 999px;
+      z-index: 10; pointer-events: none;
+    }
+    .cup-cold::after {
+      content: "";
+      position: absolute;
+      top: 18px; right: 14px; width: 5px; bottom: 30px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.05) 100%);
+      border-radius: 999px;
+      z-index: 10; pointer-events: none;
+    }
+    .cold-rim {
+      position: absolute;
+      bottom: 175px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 132px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.92);
+      background: rgba(255,255,255,0.22);
+      z-index: 4;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
     .straw {
       position: absolute;
-      width: 8px;
-      height: 195px;
-      background: var(--espresso);
-      top: 12px;
-      left: 55%;
-      transform: rotate(10deg);
+      width: 9px; height: 205px;
+      background: linear-gradient(90deg, #1F120A 0%, #4A2E1B 45%, #1F120A 100%);
+      bottom: 24px; left: 53%;
+      transform: rotate(11deg);
       border-radius: 4px;
-      z-index: 1;
+      z-index: 2;
+      box-shadow: 2px 0 6px rgba(0,0,0,0.18);
     }
-    /* Bentuk Cawan HOT */
+
+    /* ===== CAWAN HOT (PAPER CUP REALISTIK) ===== */
     .cup-hot {
       position: relative;
-      width: 118px;
-      height: 145px;
-      background: #FFF9F2;
-      border: 3px solid #D9C4AE;
-      border-radius: 6px 6px 18px 18px;
+      width: 122px;
+      height: 152px;
+      background: linear-gradient(90deg, #EFE3D4 0%, #FFFBF5 30%, #FFF9F0 65%, #E3D2BF 100%);
+      border: 1px solid #D5BEA6;
+      border-radius: 6px 6px 20px 20px;
       overflow: hidden;
-      z-index: 2;
-      box-shadow: 0 10px 20px rgba(59,35,20,0.12);
+      z-index: 3;
+      box-shadow: 0 14px 26px rgba(59,35,20,0.18), inset -8px 0 14px rgba(59,35,20,0.07);
     }
     .hot-lid {
       position: absolute;
-      top: 62px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 128px;
-      height: 18px;
-      background: var(--espresso);
-      border-radius: 8px 8px 4px 4px;
-      z-index: 3;
+      bottom: 157px; left: 50%; transform: translateX(-50%);
+      width: 134px; height: 20px;
+      background: linear-gradient(90deg, #1F1209 0%, #4D301D 32%, #2B1A10 75%, #180E07 100%);
+      border-radius: 9px 9px 4px 4px;
+      z-index: 5;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
     }
     .hot-sleeve {
       position: absolute;
-      bottom: 34px;
-      left: 0;
-      right: 0;
-      height: 44px;
-      background: #C68B59;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFF8F0;
-      font-family: 'Playfair Display', serif;
-      font-size: 0.72rem;
-      letter-spacing: 1px;
-      z-index: 4;
+      bottom: 36px; left: 0; right: 0; height: 50px;
+      background: linear-gradient(90deg, #9A6539 0%, #C88F5E 32%, #B57A49 72%, #8A572E 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: #FFF8F0; font-family: 'Playfair Display', serif; font-size: 0.72rem; letter-spacing: 1.5px;
+      z-index: 6;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.25);
     }
 
-    /* Lapisan Cecair dalam Cawan */
+    /* ===== LAPISAN CECAIR & MICROFOAM ===== */
     .liquid-syrup {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 0%;
-      transition: height 0.7s ease, background-color 0.4s ease;
+      position: absolute; bottom: 0; left: 0; right: 0; height: 0%;
+      transition: height 0.75s ease, background 0.4s ease;
       z-index: 1;
     }
     .liquid-base {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 0%;
-      transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+      position: absolute; bottom: 0; left: 0; right: 0; height: 0%;
+      transition: height 0.95s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
       z-index: 2;
-      opacity: 0.92;
     }
-    .cup-caption {
-      font-size: 0.82rem;
-      color: var(--coffee-dark);
-      font-weight: 600;
-      margin-top: 12px;
+    .liquid-foam {
+      position: absolute; top: 0; left: 0; right: 0; height: 14px;
+      background: linear-gradient(180deg, rgba(255,252,247,0.95) 0%, rgba(244,232,216,0.75) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      opacity: 0;
+      transition: opacity 0.5s ease 0.35s;
     }
+    .liquid-base.filled .liquid-foam { opacity: 1; }
 
-    /* Panel Langkah Customize */
+    .cup-caption { font-size: 0.83rem; color: var(--coffee-dark); font-weight: 600; margin-top: 12px; }
+
+    /* ===== PANEL LANGKAH ===== */
     .step-card {
-      background: var(--cream-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(59,35,20,0.04);
+      background: var(--cream-card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(59,35,20,0.04);
     }
-    .step-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--espresso);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .chip-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .step-title { font-size: 0.86rem; font-weight: 700; color: var(--espresso); margin-bottom: 10px; }
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip-btn {
-      flex: 1 1 calc(50% - 8px);
-      min-width: 110px;
-      padding: 10px 10px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--cream-bg);
-      color: var(--espresso);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
+      flex: 1 1 calc(50% - 8px); min-width: 110px; padding: 10px;
+      border-radius: 12px; border: 1.5px solid var(--border); background: var(--cream-bg);
+      color: var(--espresso); font-size: 0.82rem; font-weight: 600; cursor: pointer; text-align: center;
     }
     .chip-btn small { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
-    .chip-btn.selected {
-      background: var(--espresso);
-      color: #fff;
-      border-color: var(--espresso);
-    }
+    .chip-btn.selected { background: var(--espresso); color: #fff; border-color: var(--espresso); }
     .chip-btn.selected small { color: var(--caramel); }
 
     .addon-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 8px;
-      background: var(--cream-bg);
-      cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px;
+      background: var(--cream-bg); cursor: pointer;
     }
-    .addon-row.selected {
-      border-color: var(--caramel);
-      background: #FFF6EB;
-    }
+    .addon-row.selected { border-color: var(--caramel); background: #FFF6EB; }
     .addon-row strong { font-size: 0.85rem; color: var(--espresso); }
     .addon-row span { font-size: 0.82rem; font-weight: 700; color: var(--coffee-mid); }
 
     /* ===== MENU SECTION ===== */
     .search-wrap { max-width: 900px; margin: 14px auto 0; padding: 0 16px; }
     .search-input {
-      width: 100%;
-      padding: 11px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.88rem;
-      outline: none;
+      width: 100%; padding: 11px 16px; border-radius: 14px; border: 1px solid var(--border);
+      background: #fff; font-size: 0.88rem; outline: none;
     }
     .main-cat-bar {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding: 14px 16px 6px;
-      scrollbar-width: none;
-      max-width: 900px;
-      margin: 0 auto;
+      display: flex; gap: 10px; overflow-x: auto; padding: 14px 16px 6px;
+      scrollbar-width: none; max-width: 900px; margin: 0 auto;
     }
     .main-cat-bar::-webkit-scrollbar { display: none; }
     .main-cat-btn {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      border: 1.5px solid var(--border);
-      background: var(--cream-card);
-      color: var(--espresso);
-      padding: 9px 15px;
-      border-radius: 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
+      flex: 0 0 auto; display: flex; align-items: center; gap: 6px;
+      border: 1.5px solid var(--border); background: var(--cream-card); color: var(--espresso);
+      padding: 9px 15px; border-radius: 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
     }
     .main-cat-btn.active { background: var(--espresso); color: #fff; border-color: var(--espresso); }
     .cat-nav {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 8px 16px 10px;
-      scrollbar-width: none;
-      position: sticky;
-      top: 0;
-      background: rgba(251, 247, 242, 0.94);
-      backdrop-filter: blur(8px);
-      z-index: 50;
-      max-width: 900px;
-      margin: 0 auto;
+      display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 10px;
+      scrollbar-width: none; position: sticky; top: 0;
+      background: rgba(251, 247, 242, 0.94); backdrop-filter: blur(8px);
+      z-index: 50; max-width: 900px; margin: 0 auto;
     }
     .cat-nav::-webkit-scrollbar { display: none; }
     .cat-btn {
-      flex: 0 0 auto;
-      border: 1px solid var(--border);
-      background: var(--cream-card);
-      color: var(--coffee-dark);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.79rem;
-      font-weight: 600;
-      cursor: pointer;
+      flex: 0 0 auto; border: 1px solid var(--border); background: var(--cream-card);
+      color: var(--coffee-dark); padding: 7px 14px; border-radius: 999px; font-size: 0.79rem;
+      font-weight: 600; cursor: pointer;
     }
     .cat-btn.active { background: var(--caramel); color: #fff; border-color: var(--caramel); }
 
     .container { max-width: 900px; margin: 0 auto; padding: 6px 16px 24px; }
     .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.28rem;
-      color: var(--espresso);
-      margin: 22px 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      font-family: 'Playfair Display', serif; font-size: 1.28rem; color: var(--espresso);
+      margin: 22px 0 12px; display: flex; align-items: center; gap: 10px;
     }
     .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
     .card {
-      background: var(--cream-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--cream-card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
     }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .card h3 { font-size: 1rem; font-weight: 700; color: var(--espresso); }
     .price-badge {
-      background: var(--cream-soft);
-      color: var(--coffee-dark);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 4px 10px;
-      border-radius: 10px;
-      white-space: nowrap;
+      background: var(--cream-soft); color: var(--coffee-dark); font-weight: 700;
+      font-size: 0.85rem; padding: 4px 10px; border-radius: 10px; white-space: nowrap;
     }
     .card-desc { font-size: 0.8rem; color: var(--text-muted); margin: 6px 0 12px; line-height: 1.45; }
     .variant-select {
-      width: 100%;
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--cream-bg);
-      font-size: 0.83rem;
-      margin-bottom: 10px;
+      width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--cream-bg); font-size: 0.83rem; margin-bottom: 10px;
     }
     .temp-group { display: flex; gap: 8px; margin-bottom: 10px; }
     .temp-btn {
-      flex: 1;
-      padding: 8px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--coffee-dark);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
+      flex: 1; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; color: var(--coffee-dark); font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
     .temp-btn.selected { background: var(--caramel); color: #fff; border-color: var(--caramel); }
     .cold-only-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      color: #2B6CB0;
-      background: #EBF8FF;
-      padding: 3px 9px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      font-weight: 600;
+      display: inline-block; font-size: 0.75rem; color: #2B6CB0; background: #EBF8FF;
+      padding: 3px 9px; border-radius: 8px; margin-bottom: 10px; font-weight: 600;
     }
     .add-btn {
-      width: 100%;
-      background: var(--coffee-dark);
-      color: #fff;
-      border: none;
-      padding: 11px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
+      width: 100%; background: var(--coffee-dark); color: #fff; border: none;
+      padding: 11px; border-radius: 12px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
     }
-    .add-btn:hover { background: var(--espresso); }
     .empty-msg { text-align: center; color: var(--text-muted); padding: 40px 16px; font-size: 0.92rem; }
 
     /* ===== FLOATING CART BAR ===== */
     .cart-bar {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 560px;
-      background: var(--espresso);
-      color: #fff;
-      padding: 14px 18px;
-      border-radius: 16px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 12px 28px rgba(59, 35, 20, 0.35);
-      cursor: pointer;
-      z-index: 100;
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 32px); max-width: 560px; background: var(--espresso); color: #fff;
+      padding: 14px 18px; border-radius: 16px; display: none; align-items: center;
+      justify-content: space-between; box-shadow: 0 12px 28px rgba(59, 35, 20, 0.35);
+      cursor: pointer; z-index: 100;
     }
     .cart-bar.show { display: flex; }
     .cart-count {
-      background: var(--caramel);
-      color: var(--espresso);
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      margin-right: 8px;
+      background: var(--caramel); color: var(--espresso); font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.82rem; margin-right: 8px;
     }
 
     /* ===== MODAL CHECKOUT ===== */
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(36, 20, 10, 0.65);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 200;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(36, 20, 10, 0.65); display: none;
+      align-items: flex-end; justify-content: center; z-index: 200; padding: 16px;
     }
     .modal-overlay.open { display: flex; }
     .modal {
-      background: var(--cream-bg);
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 24px;
-      padding: 22px;
+      background: var(--cream-bg); width: 100%; max-width: 520px; max-height: 90vh;
+      overflow-y: auto; border-radius: 24px; padding: 22px;
     }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-header h2 { font-family: 'Playfair Display', serif; color: var(--espresso); font-size: 1.3rem; }
     .close-btn {
-      background: var(--cream-soft);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-      color: var(--espresso);
+      background: var(--cream-soft); border: none; width: 32px; height: 32px;
+      border-radius: 50%; font-size: 1.1rem; cursor: pointer; color: var(--espresso);
     }
     .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem;
     }
     .qty-controls { display: flex; align-items: center; gap: 8px; }
     .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-weight: 700;
-      cursor: pointer;
+      width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; font-weight: 700; cursor: pointer;
     }
     .total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem; margin: 14px 0; color: var(--espresso); }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: var(--coffee-dark); }
     .form-group input, .form-group textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.9rem;
-      font-family: inherit;
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; font-size: 0.9rem; font-family: inherit;
     }
     .form-group textarea { resize: vertical; min-height: 60px; }
     .qr-box {
-      background: #fff;
-      border: 1.5px dashed var(--caramel);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-      margin: 14px 0;
+      background: #fff; border: 1.5px dashed var(--caramel); border-radius: 16px;
+      padding: 14px; text-align: center; margin: 14px 0;
     }
     .qr-box img { max-width: 210px; width: 100%; border-radius: 12px; margin: 8px 0; }
     .submit-btn {
-      width: 100%;
-      background: var(--espresso);
-      color: #fff;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      margin-top: 8px;
+      width: 100%; background: var(--espresso); color: #fff; border: none;
+      padding: 14px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; margin-top: 8px;
     }
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .success-box { text-align: center; padding: 20px 10px; }
@@ -732,7 +484,6 @@
 </head>
 <body>
 
-  <!-- ANIMASI INTRO CURTAIN REVEAL -->
   <div id="intro-curtain">
     <img src="logo.png" alt="Logo Pondok Kopi" class="intro-logo" onerror="this.style.display='none'">
     <div class="intro-title">PONDOK KOPI</div>
@@ -741,7 +492,6 @@
 
   <div id="toast"></div>
 
-  <!-- HEADER -->
   <header>
     <button class="back-home-btn hidden" id="backHomeBtn" onclick="showView('home')">← Home</button>
     <img src="logo.png" alt="Logo Pondok Kopi" class="brand-logo" onerror="this.style.display='none'">
@@ -749,11 +499,10 @@
     <p>from our pondok to your hand</p>
   </header>
 
-  <!-- ===== 1. HOME SCREEN ===== -->
+  <!-- 1. HOME SCREEN -->
   <section id="homeView" class="home-wrap">
     <h2 class="home-welcome">Selamat Datang!</h2>
     <p class="home-sub">Nak terus pilih dari menu sedia ada, atau nak main & bancuh minuman ikut citarasa sendiri?</p>
-
     <div class="home-grid">
       <div class="home-card featured" onclick="showView('builder')">
         <div class="home-icon">🧪</div>
@@ -763,7 +512,6 @@
           <span class="home-badge">Interactive Brew Lab</span>
         </div>
       </div>
-
       <div class="home-card" onclick="showView('menu')">
         <div class="home-icon">☕</div>
         <div>
@@ -774,59 +522,55 @@
     </div>
   </section>
 
-  <!-- ===== 2. CUSTOMIZE ORDER (GAME BUILDER) ===== -->
+  <!-- 2. CUSTOMIZE ORDER (REALISTIC CSS) -->
   <section id="builderView" class="builder-wrap hidden">
     <div class="stage-box">
       <div class="live-price-tag" id="builderPrice">RM 0.00</div>
-      <div class="cup-stage" id="cupStage">
+      <div class="cup-stage">
         <div class="pour-stream" id="pourStream"></div>
         <div class="steam-wrap" id="steamWrap">
           <div class="steam"></div><div class="steam"></div><div class="steam"></div>
         </div>
-        <!-- Ais jatuh -->
         <div class="ice-cube" id="ice1" style="left: 39%;"></div>
         <div class="ice-cube" id="ice2" style="left: 50%; animation-delay: 0.12s;"></div>
         <div class="ice-cube" id="ice3" style="left: 44%; animation-delay: 0.24s;"></div>
 
-        <!-- Straw (Cold) -->
         <div class="straw" id="coldStraw"></div>
-        <!-- Penutup (Hot) -->
+        <div class="cold-rim" id="coldRim"></div>
         <div class="hot-lid hidden" id="hotLid"></div>
 
-        <!-- Cawan -->
         <div class="cup-cold" id="cupBody">
           <div class="liquid-syrup" id="liquidSyrup"></div>
-          <div class="liquid-base" id="liquidBase"></div>
+          <div class="liquid-base" id="liquidBase">
+            <div class="liquid-foam"></div>
+          </div>
           <div class="hot-sleeve hidden" id="hotSleeve">PONDOK KOPI</div>
         </div>
+        <div class="table-shadow"></div>
       </div>
       <div class="cup-caption" id="cupCaption">Langkah 1: Pilih Cold atau Hot untuk mulakan!</div>
     </div>
 
-    <!-- Step 1: Suhu -->
     <div class="step-card">
-      <div class="step-title"><span>1. Pilih Suhu</span></div>
+      <div class="step-title">1. Pilih Suhu</div>
       <div class="chip-grid">
         <button type="button" class="chip-btn selected" id="btnCold" onclick="setBuilderTemp('Cold')">🧊 Cold<small>Cawan Sejuk</small></button>
         <button type="button" class="chip-btn" id="btnHot" onclick="setBuilderTemp('Hot')">🔥 Hot<small>Cawan Panas</small></button>
       </div>
     </div>
 
-    <!-- Step 2: Flavour -->
     <div class="step-card">
-      <div class="step-title"><span>2. Pilih Flavour (Pump)</span></div>
+      <div class="step-title">2. Pilih Flavour (Pump)</div>
       <div class="chip-grid" id="flavourGrid"></div>
     </div>
 
-    <!-- Step 3: Base Air -->
     <div class="step-card">
-      <div class="step-title"><span>3. Pilih Air Asas</span></div>
+      <div class="step-title">3. Pilih Air Asas</div>
       <div class="chip-grid" id="baseGrid"></div>
     </div>
 
-    <!-- Step 4: Add-On -->
     <div class="step-card">
-      <div class="step-title"><span>4. Add-On (Pilihan)</span></div>
+      <div class="step-title">4. Add-On (Pilihan)</div>
       <div id="addonList"></div>
     </div>
 
@@ -835,7 +579,7 @@
     </button>
   </section>
 
-  <!-- ===== 3. MENU VIEW ===== -->
+  <!-- 3. MENU VIEW -->
   <section id="menuView" class="hidden">
     <div class="search-wrap">
       <input type="text" class="search-input" id="searchInput" placeholder="Cari kopi, matcha, makanan, snack atau console..." oninput="renderMenu()" />
@@ -847,7 +591,6 @@
     </div>
   </section>
 
-  <!-- BAR TROLI -->
   <div class="cart-bar" id="cartBar" onclick="openCheckout()">
     <div>
       <span class="cart-count" id="cartCount">0</span>
@@ -856,20 +599,17 @@
     <strong id="cartBarTotal">RM 0.00</strong>
   </div>
 
-  <!-- MODAL CHECKOUT -->
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal" id="modalContent">
       <div class="modal-header">
         <h2>Pesanan Anda</h2>
         <button class="close-btn" onclick="closeCheckout()">×</button>
       </div>
-
       <div id="cartItemsList"></div>
       <div class="total-row">
         <span>Jumlah Bayaran</span>
         <span id="modalTotal">RM 0.00</span>
       </div>
-
       <form id="orderForm" onsubmit="submitOrder(event)">
         <div class="form-group">
           <label>Nama Anda *</label>
@@ -887,7 +627,6 @@
           <label>Nota Khas (Jika ada)</label>
           <textarea id="custNote" placeholder="Contoh: Kurang manis, ais sikit..."></textarea>
         </div>
-
         <div class="qr-box">
           <strong style="color: var(--espresso); font-size: 0.9rem;">Imbas DuitNow / TNG Business QR</strong>
           <div>
@@ -895,12 +634,10 @@
           </div>
           <p style="font-size: 0.78rem; color: var(--text-muted);">Selepas bayar, sila muat naik resit di bawah untuk pengesahan.</p>
         </div>
-
         <div class="form-group">
           <label>Muat Naik Resit Bayaran *</label>
           <input type="file" id="receiptFile" accept="image/*" required />
         </div>
-
         <button type="submit" class="submit-btn" id="submitBtn">Hantar Pesanan</button>
       </form>
     </div>
@@ -917,20 +654,20 @@
     let toastTimer;
     const MAIN_ORDER = ["Air", "Makanan", "Snack", "Console"];
 
-    // ===== DATA CUSTOM DRINK BUILDER =====
+    // Gradien warna realistik untuk Sirap & Base
     const FLAVOURS = [
-      { id: "none", name: "Tiada Flavour", price: 0, color: "transparent" },
-      { id: "vanilla", name: "Vanilla", price: 1, color: "#E8C382" },
-      { id: "caramel", name: "Caramel", price: 1, color: "#C68B59" },
-      { id: "hazelnut", name: "Hazelnut", price: 1, color: "#8D5524" },
-      { id: "salted", name: "Salted Caramel", price: 1, color: "#B56D3B" },
-      { id: "strawberry", name: "Strawberry", price: 1, color: "#D96B78" }
+      { id: "none", name: "Tiada Flavour", price: 0, color: "transparent", grad: "transparent" },
+      { id: "vanilla", name: "Vanilla", price: 1, color: "#E6BC73", grad: "linear-gradient(180deg, #F4D79A 0%, #D9A755 100%)" },
+      { id: "caramel", name: "Caramel", price: 1, color: "#BA7B41", grad: "linear-gradient(180deg, #D99B5E 0%, #9E5E28 100%)" },
+      { id: "hazelnut", name: "Hazelnut", price: 1, color: "#804A1D", grad: "linear-gradient(180deg, #A36735 0%, #633410 100%)" },
+      { id: "salted", name: "Salted Caramel", price: 1, color: "#AD642F", grad: "linear-gradient(180deg, #CE854B 0%, #87471B 100%)" },
+      { id: "strawberry", name: "Strawberry", price: 1, color: "#CF5868", grad: "linear-gradient(180deg, #E87D8B 0%, #B33E4F 100%)" }
     ];
 
     const BASES = [
-      { id: "latte", name: "Latte", price: 8, color: "#B9926E" },
-      { id: "chocolate", name: "Chocolate", price: 7, color: "#5C3A21" },
-      { id: "matcha", name: "Matcha", price: 8, color: "#6F9B5A" }
+      { id: "latte", name: "Latte", price: 8, color: "#9C6E48", grad: "linear-gradient(180deg, #6A4123 0%, #9C6E48 28%, #D9C3AC 70%, #EFE2D2 100%)" },
+      { id: "chocolate", name: "Chocolate", price: 7, color: "#523019", grad: "linear-gradient(180deg, #3D210F 0%, #5C351C 45%, #825334 100%)" },
+      { id: "matcha", name: "Matcha", price: 8, color: "#5B8746", grad: "linear-gradient(180deg, #436E30 0%, #6B9954 36%, #D7DFCE 76%, #F3ECE0 100%)" }
     ];
 
     const ADDONS = [
@@ -940,17 +677,10 @@
       { id: "milk", name: "Extra Creamy / Susu", price: 1.5 }
     ];
 
-    let customState = {
-      temp: "Cold",
-      flavour: FLAVOURS[0],
-      base: null,
-      addons: []
-    };
+    let customState = { temp: "Cold", flavour: FLAVOURS[0], base: null, addons: [] };
 
     window.addEventListener("load", () => {
-      setTimeout(() => {
-        document.getElementById("intro-curtain").classList.add("lift-up");
-      }, 1900);
+      setTimeout(() => { document.getElementById("intro-curtain").classList.add("lift-up"); }, 1900);
       renderBuilderOptions();
       loadMenuFromSheet();
     });
@@ -971,7 +701,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ===== FUNGSI BUILDER (GAME) =====
     function renderBuilderOptions() {
       document.getElementById("flavourGrid").innerHTML = FLAVOURS.map(f => `
         <button type="button" class="chip-btn ${customState.flavour.id === f.id ? 'selected' : ''}" onclick="selectFlavour('${f.id}')">
@@ -994,7 +723,6 @@
           </div>
         `;
       }).join("");
-
       updateBuilderPrice();
     }
 
@@ -1012,6 +740,7 @@
 
       const cupBody = document.getElementById("cupBody");
       const straw = document.getElementById("coldStraw");
+      const rim = document.getElementById("coldRim");
       const lid = document.getElementById("hotLid");
       const sleeve = document.getElementById("hotSleeve");
       const steam = document.getElementById("steamWrap");
@@ -1019,6 +748,7 @@
       if (temp === "Cold") {
         cupBody.className = "cup-cold";
         straw.classList.remove("hidden");
+        rim.classList.remove("hidden");
         lid.classList.add("hidden");
         sleeve.classList.add("hidden");
         steam.classList.remove("active");
@@ -1026,6 +756,7 @@
       } else {
         cupBody.className = "cup-hot";
         straw.classList.add("hidden");
+        rim.classList.add("hidden");
         lid.classList.remove("hidden");
         sleeve.classList.remove("hidden");
         document.getElementById("cupCaption").innerText = "Cawan Panas dipilih! Sekarang pilih Flavour.";
@@ -1042,8 +773,8 @@
         document.getElementById("cupCaption").innerText = "Tanpa flavour. Pilih Air Asas seterusnya!";
       } else {
         triggerPour(f.color, 650);
-        syrupEl.style.backgroundColor = f.color;
-        setTimeout(() => { syrupEl.style.height = "22%"; }, 150);
+        syrupEl.style.background = f.grad;
+        setTimeout(() => { syrupEl.style.height = "20%"; }, 150);
         document.getElementById("cupCaption").innerText = `Sirap ${f.name} dituang! Sekarang pilih Air Asas.`;
       }
       renderBuilderOptions();
@@ -1054,8 +785,11 @@
       customState.base = b;
       const baseEl = document.getElementById("liquidBase");
       triggerPour(b.color, 850);
-      baseEl.style.backgroundColor = b.color;
-      setTimeout(() => { baseEl.style.height = "78%"; }, 180);
+      baseEl.style.background = b.grad;
+      setTimeout(() => {
+        baseEl.style.height = "80%";
+        baseEl.classList.add("filled");
+      }, 180);
       document.getElementById("cupCaption").innerText = `${b.name} masuk! Tambah add-on atau terus masuk troli.`;
       renderBuilderOptions();
     }
@@ -1089,11 +823,9 @@
         alert("Sila pilih Air Asas (Latte / Chocolate / Matcha) terlebih dahulu!");
         return;
       }
-
       const btn = document.getElementById("builderAddBtn");
       btn.disabled = true;
 
-      // Klimaks Animasi!
       if (customState.temp === "Cold") {
         ["ice1", "ice2", "ice3"].forEach(id => {
           const el = document.getElementById(id);
@@ -1128,7 +860,7 @@
       }, 950);
     }
 
-    // ===== MENU DINAMIK DARI GOOGLE SHEETS =====
+    // ===== MENU DINAMIK =====
     function getCatIcon(cat) {
       const c = cat.toLowerCase();
       if (c === "semua") return "📋";
@@ -1170,13 +902,7 @@
       ).join("");
     }
 
-    function setMainCat(cat) {
-      activeMainCat = cat;
-      activeSubCat = "Semua";
-      renderMainCats();
-      renderSubCats();
-      renderMenu();
-    }
+    function setMainCat(cat) { activeMainCat = cat; activeSubCat = "Semua"; renderMainCats(); renderSubCats(); renderMenu(); }
 
     function renderSubCats() {
       const filtered = activeMainCat === "Semua" ? menuData : menuData.filter(i => i.Kategori_Besar === activeMainCat);
@@ -1186,11 +912,7 @@
       ).join("");
     }
 
-    function setSubCat(sub) {
-      activeSubCat = sub;
-      renderSubCats();
-      renderMenu();
-    }
+    function setSubCat(sub) { activeSubCat = sub; renderSubCats(); renderMenu(); }
 
     function pickTemp(idx, temp) {
       selectedTemp[idx] = temp;
@@ -1208,9 +930,7 @@
       let list = menuData;
       if (activeMainCat !== "Semua") list = list.filter(i => i.Kategori_Besar === activeMainCat);
       if (activeSubCat !== "Semua") list = list.filter(i => i.Sub_Kategori === activeSubCat);
-      if (query) {
-        list = list.filter(i => i.Nama.toLowerCase().includes(query) || i.Deskripsi.toLowerCase().includes(query) || i.Sub_Kategori.toLowerCase().includes(query));
-      }
+      if (query) list = list.filter(i => i.Nama.toLowerCase().includes(query) || i.Deskripsi.toLowerCase().includes(query) || i.Sub_Kategori.toLowerCase().includes(query));
 
       if (list.length === 0) {
         container.innerHTML = `<div class="empty-msg">Belum ada menu tersedia dalam kategori ini — akan datang!</div>`;
@@ -1233,24 +953,15 @@
               <button type="button" id="hot-${idx}" class="temp-btn ${curTemp === 'Hot' ? 'selected' : ''}" onclick="pickTemp(${idx}, 'Hot')">🔥 Hot</button>
               <button type="button" id="cold-${idx}" class="temp-btn ${curTemp === 'Cold' ? 'selected' : ''}" onclick="pickTemp(${idx}, 'Cold')">🧊 Cold</button>
             </div>`;
-          } else if (item.Suhu === "Cold") {
-            tempHtml = `<span class="cold-only-badge">🧊 Cold Sahaja</span>`;
-          }
+          } else if (item.Suhu === "Cold") tempHtml = `<span class="cold-only-badge">🧊 Cold Sahaja</span>`;
 
           return `
             <div class="card">
               <div>
-                <div class="card-top">
-                  <h3>${item.Nama}</h3>
-                  <span class="price-badge">RM ${item.Harga.toFixed(2)}</span>
-                </div>
+                <div class="card-top"><h3>${item.Nama}</h3><span class="price-badge">RM ${item.Harga.toFixed(2)}</span></div>
                 <p class="card-desc">${item.Deskripsi}</p>
               </div>
-              <div>
-                ${selectHtml}
-                ${tempHtml}
-                <button class="add-btn" onclick="addToCart(${idx})">+ Tambah</button>
-              </div>
+              <div>${selectHtml}${tempHtml}<button class="add-btn" onclick="addToCart(${idx})">+ Tambah</button></div>
             </div>
           `;
         }).join("");
@@ -1282,8 +993,7 @@
     function changeQty(idx, delta) {
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      updateCartBar();
-      renderCheckoutItems();
+      updateCartBar(); renderCheckoutItems();
       if (cart.length === 0) closeCheckout();
     }
 
@@ -1295,14 +1005,8 @@
       document.getElementById("cartBar").classList.toggle("show", count > 0);
     }
 
-    function openCheckout() {
-      renderCheckoutItems();
-      document.getElementById("checkoutModal").classList.add("open");
-    }
-
-    function closeCheckout() {
-      document.getElementById("checkoutModal").classList.remove("open");
-    }
+    function openCheckout() { renderCheckoutItems(); document.getElementById("checkoutModal").classList.add("open"); }
+    function closeCheckout() { document.getElementById("checkoutModal").classList.remove("open"); }
 
     function renderCheckoutItems() {
       const list = document.getElementById("cartItemsList");
@@ -1336,10 +1040,8 @@
     async function submitOrder(e) {
       e.preventDefault();
       if (cart.length === 0) return;
-
       const btn = document.getElementById("submitBtn");
-      btn.disabled = true;
-      btn.innerText = "Sedang menghantar pesanan...";
+      btn.disabled = true; btn.innerText = "Sedang menghantar pesanan...";
 
       try {
         const file = document.getElementById("receiptFile").files[0];
@@ -1353,10 +1055,8 @@
           name: document.getElementById("custName").value.trim(),
           email: document.getElementById("custEmail").value.trim(),
           table: document.getElementById("custTable").value.trim(),
-          itemsText,
-          total: total.toFixed(2),
-          receiptBase64,
-          receiptName: file ? file.name : "",
+          itemsText, total: total.toFixed(2),
+          receiptBase64, receiptName: file ? file.name : "",
           receiptType: file ? file.type : "image/jpeg"
         };
 
@@ -1373,12 +1073,10 @@
             <button class="submit-btn" onclick="location.reload()">Buat Pesanan Lain</button>
           </div>
         `;
-        cart = [];
-        updateCartBar();
+        cart = []; updateCartBar();
       } catch (err) {
         alert("Gagal menghantar pesanan. Sila cuba lagi.");
-        btn.disabled = false;
-        btn.innerText = "Hantar Pesanan";
+        btn.disabled = false; btn.innerText = "Hantar Pesanan";
       }
     }
   </script>
