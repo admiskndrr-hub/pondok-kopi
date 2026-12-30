@@ -124,7 +124,7 @@
       text-transform: uppercase; letter-spacing: 0.5px;
     }
 
-    /* ===== REALISTIC STUDIO STAGE (BUILDER) ===== */
+    /* ===== 3D STUDIO STAGE (BUILDER) ===== */
     .builder-wrap { max-width: 560px; margin: 18px auto 0; padding: 0 16px; }
     .stage-box {
       background: radial-gradient(circle at 50% 35%, #FFFDF9 0%, #EDE0D2 58%, #D8C3AE 100%);
@@ -143,70 +143,101 @@
       box-shadow: 0 4px 12px rgba(59,35,20,0.22); z-index: 20;
     }
     .cup-stage {
-      height: 235px;
+      height: 245px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       position: relative;
-      padding-bottom: 10px;
+      padding-bottom: 14px;
+      perspective: 900px;
+      cursor: grab;
     }
-    /* Bayang Meja Realistik */
+    .cup-3d-wrap {
+      position: relative;
+      width: 140px;
+      height: 215px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
     .table-shadow {
       position: absolute;
-      bottom: 2px;
+      bottom: 4px;
       left: 50%;
-      transform: translateX(-50%);
-      width: 126px;
-      height: 18px;
-      background: radial-gradient(ellipse at center, rgba(43,26,16,0.34) 0%, rgba(43,26,16,0) 72%);
+      transform: translateX(-50%) rotateX(75deg);
+      width: 142px;
+      height: 44px;
+      background: radial-gradient(ellipse at center, rgba(43,26,16,0.42) 0%, rgba(43,26,16,0) 70%);
       border-radius: 50%;
-      z-index: 1;
+      z-index: 0;
     }
 
-    /* Aliran Tuang Realistik */
+    /* Aliran Tuang */
     .pour-stream {
-      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 11px; height: 0; border-radius: 0 0 10px 10px;
-      z-index: 6; opacity: 0;
-      box-shadow: inset -2px 0 3px rgba(0,0,0,0.18), inset 2px 0 3px rgba(255,255,255,0.45);
-      transition: height 0.28s ease, opacity 0.2s ease;
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(18px);
+      width: 12px;
+      height: 0;
+      border-radius: 0 0 10px 10px;
+      z-index: 12;
+      opacity: 0;
+      box-shadow: inset -2px 0 4px rgba(0,0,0,0.22), inset 2px 0 4px rgba(255,255,255,0.5);
+      transition: height 0.25s ease, opacity 0.2s ease;
     }
-    .pour-stream.pouring { height: 190px; opacity: 1; }
+    .pour-stream.pouring { height: 195px; opacity: 1; }
 
-    /* Ais 3D Realistik */
+    /* Ais 3D Realistik (Isometric Block) */
     .ice-cube {
       position: absolute;
-      width: 30px; height: 28px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(220,238,248,0.48) 55%, rgba(255,255,255,0.68) 100%);
-      border: 1px solid rgba(255,255,255,0.92);
+      width: 32px;
+      height: 30px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(210,235,248,0.55) 55%, rgba(255,255,255,0.75) 100%);
+      border: 1px solid rgba(255,255,255,0.95);
       border-radius: 7px;
-      box-shadow: inset 2px 2px 5px rgba(255,255,255,0.9), inset -2px -2px 5px rgba(130,170,195,0.35), 0 4px 10px rgba(0,0,0,0.12);
+      box-shadow:
+        inset 3px 3px 6px rgba(255,255,255,0.95),
+        inset -3px -3px 6px rgba(120,165,195,0.4),
+        4px 6px 12px rgba(43,26,16,0.16);
       top: -45px;
-      z-index: 5;
+      z-index: 7;
       opacity: 0;
       backdrop-filter: blur(2px);
+      transform-style: preserve-3d;
+    }
+    .ice-cube::before {
+      content: "";
+      position: absolute;
+      top: -5px; left: 2px; right: 2px; height: 7px;
+      background: rgba(255,255,255,0.88);
+      border-radius: 4px 4px 0 0;
+      transform: skewX(-25deg);
     }
     @keyframes iceDrop {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      68% { transform: translateY(138px) rotate(26deg); opacity: 1; }
-      84% { transform: translateY(124px) rotate(16deg); opacity: 1; }
-      100% { transform: translateY(134px) rotate(22deg); opacity: 0.92; }
+      0% { transform: translateY(0) translateZ(14px) rotate(0deg); opacity: 1; }
+      68% { transform: translateY(142px) translateZ(14px) rotate(24deg); opacity: 1; }
+      84% { transform: translateY(128px) translateZ(14px) rotate(14deg); opacity: 1; }
+      100% { transform: translateY(138px) translateZ(14px) rotate(19deg); opacity: 0.94; }
     }
     .ice-cube.drop { animation: iceDrop 0.9s cubic-bezier(0.34, 1.32, 0.64, 1) forwards; }
 
-    /* Wap Panas Halus */
+    /* Wap Panas */
     .steam-wrap {
-      position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
-      display: flex; gap: 14px; opacity: 0; pointer-events: none; z-index: 8;
+      position: absolute; top: -8px; left: 50%; transform: translateX(-50%) translateZ(15px);
+      display: flex; gap: 14px; opacity: 0; pointer-events: none; z-index: 15;
     }
     .steam-wrap.active { opacity: 1; }
     .steam {
-      width: 10px; height: 42px; border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 55%, rgba(255,255,255,0) 100%);
+      width: 11px; height: 44px; border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 55%, rgba(255,255,255,0) 100%);
       filter: blur(4px);
       animation: steamRise 1.8s ease-in-out infinite;
     }
-    .steam:nth-child(2) { animation-delay: 0.45s; height: 52px; }
+    .steam:nth-child(2) { animation-delay: 0.45s; height: 54px; }
     .steam:nth-child(3) { animation-delay: 0.9s; }
     @keyframes steamRise {
       0% { transform: translateY(18px) scaleX(0.9); opacity: 0; }
@@ -214,117 +245,105 @@
       100% { transform: translateY(-28px) scaleX(1.35); opacity: 0; }
     }
 
-    /* ===== CAWAN COLD (GLASSMORPHISM 3D) ===== */
+    /* ===== CAWAN COLD 3D ===== */
     .cup-cold {
       position: relative;
-      width: 128px;
-      height: 172px;
-      border: 2px solid rgba(255,255,255,0.88);
+      width: 126px;
+      height: 174px;
+      border: 2px solid rgba(255,255,255,0.85);
       border-top: none;
-      border-radius: 6px 6px 26px 26px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.12) 22%, rgba(255,255,255,0.06) 72%, rgba(255,255,255,0.4) 100%);
+      border-bottom: 10px solid rgba(255,255,255,0.58);
+      border-radius: 8px 8px 34px 34px;
+      background: linear-gradient(90deg,
+        rgba(59,35,20,0.12) 0%,
+        rgba(255,255,255,0.52) 16%,
+        rgba(255,255,255,0.08) 42%,
+        rgba(255,255,255,0.05) 68%,
+        rgba(255,255,255,0.44) 86%,
+        rgba(59,35,20,0.14) 100%);
       backdrop-filter: blur(5px);
       overflow: hidden;
-      z-index: 3;
+      z-index: 5;
       box-shadow:
-        inset 0 -14px 20px rgba(255,255,255,0.65),
-        inset 8px 0 14px rgba(255,255,255,0.45),
-        inset -8px 0 14px rgba(59,35,20,0.08),
-        0 14px 24px rgba(59,35,20,0.15);
+        inset 0 -16px 24px rgba(255,255,255,0.72),
+        inset 12px 0 18px rgba(255,255,255,0.4),
+        inset -12px 0 18px rgba(59,35,20,0.12),
+        0 18px 28px rgba(59,35,20,0.2);
+      transform: rotateX(4deg);
     }
-    /* Pantulan cahaya kaca */
     .cup-cold::before {
-      content: "";
-      position: absolute;
-      top: 10px; left: 12px; width: 12px; bottom: 18px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.18) 100%);
-      border-radius: 999px;
-      z-index: 10; pointer-events: none;
+      content: ""; position: absolute; top: 10px; left: 14px; width: 11px; bottom: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.12) 100%);
+      border-radius: 999px; z-index: 12; pointer-events: none;
     }
     .cup-cold::after {
-      content: "";
-      position: absolute;
-      top: 18px; right: 14px; width: 5px; bottom: 30px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.05) 100%);
-      border-radius: 999px;
-      z-index: 10; pointer-events: none;
+      content: ""; position: absolute; top: 20px; right: 16px; width: 5px; bottom: 32px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.04) 100%);
+      border-radius: 999px; z-index: 12; pointer-events: none;
     }
     .cold-rim {
-      position: absolute;
-      bottom: 175px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 132px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.92);
-      background: rgba(255,255,255,0.22);
-      z-index: 4;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      position: absolute; bottom: 167px; left: 50%; transform: translateX(-50%) translateZ(10px);
+      width: 128px; height: 22px; border-radius: 50%;
+      border: 2.5px solid rgba(255,255,255,0.95);
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.45) 100%);
+      z-index: 8;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
     }
     .straw {
-      position: absolute;
-      width: 9px; height: 205px;
-      background: linear-gradient(90deg, #1F120A 0%, #4A2E1B 45%, #1F120A 100%);
-      bottom: 24px; left: 53%;
-      transform: rotate(11deg);
-      border-radius: 4px;
-      z-index: 2;
-      box-shadow: 2px 0 6px rgba(0,0,0,0.18);
+      position: absolute; width: 10px; height: 210px;
+      background: linear-gradient(90deg, #160C06 0%, #563520 42%, #1D1008 100%);
+      bottom: 24px; left: 54%; transform: rotate(11deg) translateZ(6px);
+      border-radius: 5px; z-index: 4;
+      box-shadow: 3px 2px 8px rgba(0,0,0,0.25);
     }
 
-    /* ===== CAWAN HOT (PAPER CUP REALISTIK) ===== */
+    /* ===== CAWAN HOT 3D ===== */
     .cup-hot {
       position: relative;
-      width: 122px;
-      height: 152px;
-      background: linear-gradient(90deg, #EFE3D4 0%, #FFFBF5 30%, #FFF9F0 65%, #E3D2BF 100%);
-      border: 1px solid #D5BEA6;
-      border-radius: 6px 6px 20px 20px;
-      overflow: hidden;
-      z-index: 3;
-      box-shadow: 0 14px 26px rgba(59,35,20,0.18), inset -8px 0 14px rgba(59,35,20,0.07);
+      width: 122px; height: 152px;
+      background: linear-gradient(90deg, #D9C4AF 0%, #FFFBF5 24%, #FFF6EB 52%, #E8D5C0 84%, #C7AD93 100%);
+      border: 1px solid #CBB299;
+      border-radius: 8px 8px 26px 26px;
+      overflow: hidden; z-index: 5;
+      box-shadow: 0 18px 28px rgba(59,35,20,0.24), inset -10px 0 18px rgba(59,35,20,0.12);
+      transform: perspective(400px) rotateX(-4deg);
     }
     .hot-lid {
-      position: absolute;
-      bottom: 157px; left: 50%; transform: translateX(-50%);
-      width: 134px; height: 20px;
-      background: linear-gradient(90deg, #1F1209 0%, #4D301D 32%, #2B1A10 75%, #180E07 100%);
-      border-radius: 9px 9px 4px 4px;
-      z-index: 5;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+      position: absolute; bottom: 148px; left: 50%; transform: translateX(-50%) translateZ(12px);
+      width: 136px; height: 24px;
+      background: linear-gradient(90deg, #140B06 0%, #52321E 28%, #28170D 68%, #120A05 100%);
+      border-radius: 50% / 35%;
+      z-index: 9;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.28), inset 0 2px 4px rgba(255,255,255,0.22);
     }
     .hot-sleeve {
-      position: absolute;
-      bottom: 36px; left: 0; right: 0; height: 50px;
-      background: linear-gradient(90deg, #9A6539 0%, #C88F5E 32%, #B57A49 72%, #8A572E 100%);
+      position: absolute; bottom: 38px; left: 0; right: 0; height: 50px;
+      background: linear-gradient(90deg, #7E4E28 0%, #CF9563 28%, #B57A49 68%, #734522 100%);
       display: flex; align-items: center; justify-content: center;
       color: #FFF8F0; font-family: 'Playfair Display', serif; font-size: 0.72rem; letter-spacing: 1.5px;
-      z-index: 6;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.25);
+      z-index: 8;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.28);
     }
 
-    /* ===== LAPISAN CECAIR & MICROFOAM ===== */
+    /* ===== CECAIR & PERMUKAAN 3D ===== */
     .liquid-syrup {
       position: absolute; bottom: 0; left: 0; right: 0; height: 0%;
-      transition: height 0.75s ease, background 0.4s ease;
-      z-index: 1;
+      transition: height 0.75s ease, background 0.4s ease; z-index: 1;
     }
     .liquid-base {
       position: absolute; bottom: 0; left: 0; right: 0; height: 0%;
-      transition: height 0.95s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
-      z-index: 2;
+      transition: height 0.95s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease; z-index: 2;
     }
     .liquid-foam {
-      position: absolute; top: 0; left: 0; right: 0; height: 14px;
-      background: linear-gradient(180deg, rgba(255,252,247,0.95) 0%, rgba(244,232,216,0.75) 100%);
-      border-bottom: 1px solid rgba(255,255,255,0.4);
+      position: absolute; top: -7px; left: -2px; right: -2px; height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, #FFFFFF 0%, #F5E9D8 65%, #DFCBB2 100%);
+      box-shadow: 0 2px 6px rgba(59,35,20,0.15);
       opacity: 0;
-      transition: opacity 0.5s ease 0.35s;
+      transition: opacity 0.45s ease 0.35s;
     }
     .liquid-base.filled .liquid-foam { opacity: 1; }
-
-    .cup-caption { font-size: 0.83rem; color: var(--coffee-dark); font-weight: 600; margin-top: 12px; }
+    .cup-caption { font-size: 0.83rem; color: var(--coffee-dark); font-weight: 600; margin-top: 10px; }
 
     /* ===== PANEL LANGKAH ===== */
     .step-card {
@@ -509,7 +528,7 @@
         <div>
           <h3>Customize Order</h3>
           <p>Pilih suhu, tuang flavour, pilih base Latte / Chocolate / Matcha & tambah add-on sendiri.</p>
-          <span class="home-badge">Interactive Brew Lab</span>
+          <span class="home-badge">3D Brew Lab</span>
         </div>
       </div>
       <div class="home-card" onclick="showView('menu')">
@@ -522,40 +541,42 @@
     </div>
   </section>
 
-  <!-- 2. CUSTOMIZE ORDER (REALISTIC CSS) -->
+  <!-- 2. CUSTOMIZE ORDER (3D INTERACTIVE) -->
   <section id="builderView" class="builder-wrap hidden">
     <div class="stage-box">
       <div class="live-price-tag" id="builderPrice">RM 0.00</div>
-      <div class="cup-stage">
-        <div class="pour-stream" id="pourStream"></div>
-        <div class="steam-wrap" id="steamWrap">
-          <div class="steam"></div><div class="steam"></div><div class="steam"></div>
-        </div>
-        <div class="ice-cube" id="ice1" style="left: 39%;"></div>
-        <div class="ice-cube" id="ice2" style="left: 50%; animation-delay: 0.12s;"></div>
-        <div class="ice-cube" id="ice3" style="left: 44%; animation-delay: 0.24s;"></div>
-
-        <div class="straw" id="coldStraw"></div>
-        <div class="cold-rim" id="coldRim"></div>
-        <div class="hot-lid hidden" id="hotLid"></div>
-
-        <div class="cup-cold" id="cupBody">
-          <div class="liquid-syrup" id="liquidSyrup"></div>
-          <div class="liquid-base" id="liquidBase">
-            <div class="liquid-foam"></div>
+      <div class="cup-stage" id="cupStage">
+        <div class="cup-3d-wrap" id="cup3d">
+          <div class="pour-stream" id="pourStream"></div>
+          <div class="steam-wrap" id="steamWrap">
+            <div class="steam"></div><div class="steam"></div><div class="steam"></div>
           </div>
-          <div class="hot-sleeve hidden" id="hotSleeve">PONDOK KOPI</div>
+          <div class="ice-cube" id="ice1" style="left: 34%;"></div>
+          <div class="ice-cube" id="ice2" style="left: 52%; animation-delay: 0.12s;"></div>
+          <div class="ice-cube" id="ice3" style="left: 42%; animation-delay: 0.24s;"></div>
+
+          <div class="straw" id="coldStraw"></div>
+          <div class="cold-rim" id="coldRim"></div>
+          <div class="hot-lid hidden" id="hotLid"></div>
+
+          <div class="cup-cold" id="cupBody">
+            <div class="liquid-syrup" id="liquidSyrup"></div>
+            <div class="liquid-base" id="liquidBase">
+              <div class="liquid-foam"></div>
+            </div>
+            <div class="hot-sleeve hidden" id="hotSleeve">PONDOK KOPI</div>
+          </div>
         </div>
         <div class="table-shadow"></div>
       </div>
-      <div class="cup-caption" id="cupCaption">Langkah 1: Pilih Cold atau Hot untuk mulakan!</div>
+      <div class="cup-caption" id="cupCaption">Gerakkan jari/mouse pada cawan! Langkah 1: Pilih Cold atau Hot.</div>
     </div>
 
     <div class="step-card">
       <div class="step-title">1. Pilih Suhu</div>
       <div class="chip-grid">
-        <button type="button" class="chip-btn selected" id="btnCold" onclick="setBuilderTemp('Cold')">🧊 Cold<small>Cawan Sejuk</small></button>
-        <button type="button" class="chip-btn" id="btnHot" onclick="setBuilderTemp('Hot')">🔥 Hot<small>Cawan Panas</small></button>
+        <button type="button" class="chip-btn selected" id="btnCold" onclick="setBuilderTemp('Cold')">🧊 Cold<small>Cawan Sejuk 3D</small></button>
+        <button type="button" class="chip-btn" id="btnHot" onclick="setBuilderTemp('Hot')">🔥 Hot<small>Cawan Panas 3D</small></button>
       </div>
     </div>
 
@@ -654,7 +675,6 @@
     let toastTimer;
     const MAIN_ORDER = ["Air", "Makanan", "Snack", "Console"];
 
-    // Gradien warna realistik untuk Sirap & Base
     const FLAVOURS = [
       { id: "none", name: "Tiada Flavour", price: 0, color: "transparent", grad: "transparent" },
       { id: "vanilla", name: "Vanilla", price: 1, color: "#E6BC73", grad: "linear-gradient(180deg, #F4D79A 0%, #D9A755 100%)" },
@@ -752,14 +772,14 @@
         lid.classList.add("hidden");
         sleeve.classList.add("hidden");
         steam.classList.remove("active");
-        document.getElementById("cupCaption").innerText = "Cawan Sejuk dipilih! Sekarang pilih Flavour.";
+        document.getElementById("cupCaption").innerText = "Cawan Sejuk 3D dipilih! Sekarang pilih Flavour.";
       } else {
         cupBody.className = "cup-hot";
         straw.classList.add("hidden");
         rim.classList.add("hidden");
         lid.classList.remove("hidden");
         sleeve.classList.remove("hidden");
-        document.getElementById("cupCaption").innerText = "Cawan Panas dipilih! Sekarang pilih Flavour.";
+        document.getElementById("cupCaption").innerText = "Cawan Panas 3D dipilih! Sekarang pilih Flavour.";
       }
     }
 
@@ -859,6 +879,26 @@
         btn.disabled = false;
       }, 950);
     }
+
+    // ===== EFEK 3D TILT (SENTUH / MOUSE) =====
+    const stageEl = document.getElementById("cupStage");
+    const cup3d = document.getElementById("cup3d");
+
+    function updateTilt(clientX, clientY) {
+      const rect = stageEl.getBoundingClientRect();
+      const x = (clientX - rect.left) / rect.width - 0.5;
+      const y = (clientY - rect.top) / rect.height - 0.5;
+      const rotY = x * 32;
+      const rotX = -y * 22;
+      cup3d.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+    }
+
+    stageEl.addEventListener("mousemove", e => updateTilt(e.clientX, e.clientY));
+    stageEl.addEventListener("mouseleave", () => { cup3d.style.transform = "rotateY(0deg) rotateX(0deg)"; });
+    stageEl.addEventListener("touchmove", e => {
+      if (e.touches[0]) updateTilt(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    stageEl.addEventListener("touchend", () => { cup3d.style.transform = "rotateY(0deg) rotateX(0deg)"; });
 
     // ===== MENU DINAMIK =====
     function getCatIcon(cat) {
